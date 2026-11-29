@@ -1,0 +1,46 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'com.google.gms:google-services:4.4.4'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// This machine only has Android Studio's JDK 25. Plugins ask for a JDK 21 toolchain,
+// so compile with 25 but keep Java 21 bytecode.
+subprojects {
+    afterEvaluate { p ->
+        def k = p.extensions.findByName('kotlin')
+        if (k != null) {
+            k.jvmToolchain(25)
+            p.tasks.configureEach { t ->
+                if (t.class.name.contains('KotlinCompile') && t.hasProperty('compilerOptions')) {
+                    def jt = t.compilerOptions.jvmTarget
+                    jt.set(jt.get().getClass().fromTarget('21'))
+                }
+            }
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

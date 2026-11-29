@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Stride Up</string>
+    <string name="title_activity_main">Stride Up</string>
+    <string name="package_name">app.ember.streaks</string>
+    <string name="custom_url_scheme">app.ember.streaks</string>
+</resources>

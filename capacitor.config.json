@@ -1,0 +1,6 @@
+{
+  "appId": "app.ember.streaks",
+  "appName": "Stride Up",
+  "webDir": "www",
+  "android": { "backgroundColor": "#1E1F22" }
+}
