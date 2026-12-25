@@ -2,6 +2,8 @@
 
 A minimal habit and streak tracker. No login, no cloud: everything stays on the device.
 
+Picking this up again? Start with [PROGRESS.md](PROGRESS.md).
+
 - Any activity can be the focus for days, months, or until you change it
 - Reminders, a pinned status notification, and stats by week, month, 3 months and year
 - Optional Islamic features: salah times and tracking, and a dhikr counter whose count shows in the status bar
