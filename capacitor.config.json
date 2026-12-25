@@ -2,5 +2,13 @@
   "appId": "app.ember.streaks",
   "appName": "Stride Up",
   "webDir": "www",
-  "android": { "backgroundColor": "#1E1F22" }
+  "android": {
+    "backgroundColor": "#1E1F22"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_stride",
+      "iconColor": "#F5B70A"
+    }
+  }
 }

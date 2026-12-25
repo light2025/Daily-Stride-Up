@@ -11,6 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Jost:wght@300..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/ph/regular.css">
 <link rel="stylesheet" href="vendor/ph/fill.css">
+<link rel="stylesheet" href="vendor/ph/duotone.css">
+<link rel="icon" type="image/svg+xml" href="vendor/logo.svg">
 <style>
 /* Flat system: no shadows, no gradients, no strokes. Depth = solid tone steps only.
    Theme inputs (set by applyTheme): --beige paper, --yellow accent (primary action), --blue block (feature blocks), --ink dark base.
@@ -41,7 +43,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{cursor:default;opacity:.35}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
-.ph,.ph-fill{line-height:1}
+.ph,.ph-fill,.ph-duotone{line-height:1}
 .num{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-variation-settings:"opsz" 96}
 .card{background:var(--surface);border-radius:var(--r2)}
 .ar{font-family:var(--arabic);direction:rtl;line-height:1.7}
@@ -136,7 +138,7 @@ button:disabled{cursor:default;opacity:.35}
 .dmini .fc-ic{background:color-mix(in srgb,var(--on-yellow) 10%,transparent)}
 .dmini div{flex:1;min-width:0}
 .dmini b.num{font-size:28px;line-height:1}
-.dmini span{font-size:13px;opacity:.75;margin-left:4px}
+.dmini div span{font-size:13px;opacity:.75;margin-left:4px}
 .dmini .pbar{margin-top:8px}
 
 /* namaz card */
@@ -181,7 +183,7 @@ button:disabled{cursor:default;opacity:.35}
 .link-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:14px;border-radius:var(--r2);color:var(--muted);font-size:14px}
 .empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:28px 16px;color:var(--muted);font-size:14px;line-height:1.5}
 .empty[hidden]{display:none}
-.empty i{font-size:34px;color:var(--faint)}
+.empty>i{font-size:34px;color:var(--faint)}
 .empty h3{font-size:17px;font-weight:500;color:var(--text)}
 .btn{height:48px;border-radius:var(--r1);padding:0 18px;font-weight:500;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.sm{height:38px;padding:0 14px;font-size:14px;flex:none}
@@ -428,7 +430,36 @@ input[type=time],select.txt{color-scheme:dark}[data-theme=light] input[type=time
 .icons button{aspect-ratio:1;font-size:20px;border-radius:var(--r1);background:var(--well);color:var(--muted);display:grid;place-items:center}
 .icons .sel{background:var(--cd);color:var(--c)}
 .swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
-.sw{height:32px;border-radius:var(--r1);background:hsl(var(--h) var(--s) 70%)}
+.sw{height:36px;border-radius:var(--r1);background:hsl(var(--h) var(--s) 70%);position:relative;display:grid;place-items:center;color:#1E1F22;font-size:17px}
+[data-theme=light] .sw{background:hsl(var(--h) calc(var(--s) * .9) 42%);color:#fff}
+.sw .ph{opacity:0}.sw.on .ph{opacity:1}
+.sw.on{outline:2px solid var(--text);outline-offset:2px}
+.sw.used:not(.on)::after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
+.sw-n{padding:2px 0 0;font-size:13px}
+.cust summary{display:flex;align-items:center;gap:6px;min-height:36px;font-size:14px;color:var(--muted);cursor:pointer;list-style:none}
+.cust summary::-webkit-details-marker{display:none}
+.cust[open] summary .ph{transform:rotate(180deg)}
+.cust .slider{padding:4px 0}
+/* brand mark: two strides rising into the flame */
+.mark{display:block;overflow:visible}
+.mark .m1{fill:none;stroke:var(--mk,var(--text));stroke-width:11.5;stroke-linecap:round}.mark .m2{fill:var(--yellow)}
+.n-app .mark{width:17px;height:15px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 4px;color:var(--muted);font-size:13px}
+.brand .mark{width:28px;height:25px}
+/* first run */
+.welcome{position:absolute;inset:0;z-index:5;display:none;background:var(--bg);overflow-y:auto;padding:calc(48px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+.welcome.open{display:block}
+.welcome .logo{width:84px;height:84px;border-radius:22px;background:var(--blue);--mk:var(--on-blue);display:grid;place-items:center;margin-bottom:22px}
+.welcome .logo .mark{width:58px;height:52px}
+.welcome .logo .m2{fill:var(--chip)}
+.welcome .lead{color:var(--muted);font-size:16px;line-height:1.5;margin:8px 0 24px}
+.welcome .fld{margin-bottom:18px}
+.welcome .chip{height:42px;background:var(--surface)}
+.welcome .chip i{font-size:18px;color:var(--c)}
+.welcome .chip.on{background:var(--c);color:var(--bg)}
+.welcome .chip.on i{color:inherit}
+.welcome .card{padding:4px 16px;margin-bottom:18px}
+.welcome .btn+.btn{margin-top:10px}
 .slider{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:4px}
 .r-hue{background:linear-gradient(90deg,hsl(0 var(--s) 70%),hsl(60 var(--s) 70%),hsl(120 var(--s) 70%),hsl(180 var(--s) 70%),hsl(240 var(--s) 70%),hsl(300 var(--s) 70%),hsl(360 var(--s) 70%))}
@@ -539,6 +570,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:20px;border:0;border-radiu
   <section class="view detail" id="detail"></section>
   <section class="view detail" id="counter"></section>
   <nav class="nav" id="nav" aria-label="Main"></nav>
+  <div class="welcome" id="welcome"></div>
+  <input type="file" id="file" hidden>
   <div class="scrim" id="scrim" data-act="close"></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
   <div class="celebrate hab" id="celebrate"></div>
@@ -548,11 +581,20 @@ input[type=range]::-moz-range-thumb{width:14px;height:20px;border:0;border-radiu
 <script src="vendor/gsap.min.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='ember.v2';
-const ICONS=['barbell','person-simple-run','person-simple-walk','bicycle','heartbeat','drop','coffee','orange','bed','sun-horizon','brain','leaf','pen-nib','code','translate','graduation-cap','music-notes','pill','tooth','device-mobile-slash','cigarette-slash','book-bookmark','book-open','hands-praying'];
-const PAL=[[150,30],[170,35],[201,60],[232,40],[265,42],[345,42],[22,65],[44,80]];
+const KEY='ember.v2',VERSION='1.1.0';
+const ICONS=['barbell','person-simple-run','person-simple-walk','bicycle','heartbeat','drop','coffee','orange','bed','sun-horizon','brain','leaf','pen-nib','code','translate','graduation-cap','music-notes','pill','tooth','device-mobile-slash','cigarette-slash','book-bookmark','book-open','hands-praying','person-simple-swim','person-simple-tai-chi','sneaker-move','fork-knife','carrot','flower-lotus','alarm','broom','plant','dog','piggy-bank','paint-brush','guitar','phone-call','wine','prohibit'];
+// streak colors [hue, saturation, name]. Lightness comes from the mode, so every one stays readable in dark and light
+const PAL=[[10,75,'Ember'],[28,75,'Amber'],[46,75,'Gold'],[72,50,'Lime'],[108,38,'Leaf'],[150,45,'Mint'],[176,48,'Teal'],[196,70,'Sky'],[216,75,'Blue'],[240,70,'Indigo'],[264,65,'Violet'],[290,48,'Orchid'],[322,62,'Pink'],[346,72,'Rose'],[32,28,'Sand'],[214,16,'Slate']];
+// how far apart two colors look: hue counts less when either one is nearly grey
+const palDist=(a,b)=>{const d=Math.abs(a[0]-b[0])%360,m=Math.min(a[1],b[1])/75;return Math.min(d,360-d)*m+Math.abs(a[1]-b[1])*.4};
+// the preset least like the colors already in use; keeps `want` when nothing close to it is taken
+function freshColor(want,used=H.map(h=>[h.hue,h.sat])){
+  const gap=p=>Math.min(999,...used.map(u=>palDist(p,u)));
+  if(want&&gap(want)>=16)return want;
+  return PAL.reduce((b,p)=>gap(p)>gap(b)+.01?p:b,want||PAL[0]).slice(0,2);
+}
 const SPREAD=n=>Array.from({length:n},(_,i)=>{const m=Math.round((8+(n>1?i*14/(n-1):0))*4)*15;return `${z(Math.floor(m/60))}:${z(m%60)}`});
-const TPL=[['Gym','barbell',1,['18:30'],262,42],['Running','person-simple-run',1,['06:30'],22,65],['Walk','person-simple-walk',1,['19:00'],170,35],['Water','drop',8,null,201,60],['Read','book-bookmark',1,['21:30'],44,70],['Learn','graduation-cap',1,['20:00'],232,40],['Meditate','leaf',1,['07:00'],150,30],['Quit smoking','cigarette-slash',1,['21:00'],345,42],['No Instagram','device-mobile-slash',1,['21:00'],345,42],['Sleep early','bed',1,['22:30'],250,30],['Quran','book-open',1,['06:00'],158,38]];
+const TPL=[['Gym','barbell',1,['18:30'],264,65],['Running','person-simple-run',1,['06:30'],10,75],['Walk','person-simple-walk',1,['19:00'],176,48],['Water','drop',8,null,196,70],['Read','book-bookmark',1,['21:30'],46,75],['Learn','graduation-cap',1,['20:00'],216,75],['Meditate','flower-lotus',1,['07:00'],108,38],['Quit smoking','cigarette-slash',1,['21:00'],346,72],['No Instagram','device-mobile-slash',1,['21:00'],322,62],['Sleep early','bed',1,['22:30'],240,70],['Quran','book-open',1,['06:00'],150,45]];
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const PR=['fajr','dhuhr','asr','maghrib','isha'];
 const PN={fajr:'Fajr',dhuhr:'Zuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',tahajjud:'Tahajjud'};
@@ -736,13 +778,21 @@ function focusInfo(f=S.focus){
 }
 
 /* ---------- storage ---------- */
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d){H=d.habits||[];P=d.namaz;D=d.dhikr;Object.assign(S,d.settings||{});return true}}catch(e){}return false}
+// KEY and the shape of what is stored must stay compatible: people already have their streaks saved under it
+const apply=d=>{H=d.habits||[];P=d.namaz;D=d.dhikr;Object.assign(S,d.settings||{})};
+function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(!raw)return false;
+  try{const d=JSON.parse(raw);if(!d||typeof d!=='object')throw 0;apply(d);return true}
+  catch(e){try{localStorage.setItem(KEY+'.broken',raw)}catch(e){}setTimeout(()=>toast('Saved data could not be read. A copy was kept.'),600);return false} // unreadable: keep a copy before anything saves over it
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({habits:H,namaz:P,dhikr:D,settings:S}))}catch(e){toast('Could not save on this device')}syncNative()}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // first-run guess from device time zone: city, method, Asr school
 const TZ_GUESS={'Asia/Kolkata':['Mumbai','Karachi','hanafi'],'Asia/Calcutta':['Mumbai','Karachi','hanafi'],'Asia/Karachi':['Karachi','Karachi','hanafi'],'Asia/Dhaka':['Dhaka','Karachi','hanafi'],'Asia/Dubai':['Dubai','Dubai','shafi'],'Asia/Muscat':['Dubai','Dubai','shafi'],'Asia/Riyadh':['Riyadh','Makkah','shafi'],'Africa/Cairo':['Cairo','Egypt','shafi'],'Europe/Istanbul':['Istanbul','MWL','hanafi'],'Europe/London':['London','MWL','shafi'],'America/New_York':['New York','ISNA','shafi'],'America/Toronto':['Toronto','ISNA','shafi'],'Asia/Jakarta':['Jakarta','MWL','shafi'],'Asia/Kuala_Lumpur':['Kuala Lumpur','MWL','shafi']};
 function newNamaz(){let g=['Mumbai','Karachi','hanafi'];try{g=TZ_GUESS[Intl.DateTimeFormat().resolvedOptions().timeZone]||g}catch(e){}const c=CITIES.find(x=>x[0]===g[0]);return{...newNamazBase(),city:c[0],lat:c[1],lng:c[2],method:g[1],asr:g[2]}}
 function newNamazBase(){return{enabled:true,pin:true,city:'Mumbai',lat:19.076,lng:72.8777,method:'Karachi',asr:'hanafi',tahajjud:false,remind:true,alert:'notify',offset:0,hue:158,sat:38,created:key(today()),log:{}}}
+// demo data for previews and screenshots only. Never runs by itself; call seed() from the console
 function seed(){
   const t=today(),all=[0,1,2,3,4,5,6],r=rng(11);
   const mk=(name,icon,hue,sat,target,days,times,len,p,run,why='',goal=0)=>{const log={},at={},base=toMin(times.at(-1));for(let i=len;i>=1;i--){const d=addDays(t,-i);if(days.includes(d.getDay())&&(i<=run||r()<p)){const k=key(d),m=Math.round(base+(r()-.4)*70);log[k]=target;at[k]=`${z(Math.floor(m/60))}:${z(m%60)}`}}return{id:uid(),name,icon,hue,sat,target,days,times,alert:'notify',goal,pin:true,why,created:key(addDays(t,-len)),log,at}};
@@ -760,6 +810,7 @@ function seed(){
 const ok=()=>window.gsap&&S.anim!=='off';
 function count(el,from,to){if(!el)return;if(!ok()||from===to){el.textContent=to;return}const o={v:from},t=gsap.to(o,{v:to,duration:.8,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)});setTimeout(()=>t.progress(1),1200)}
 function intro(el){$$('.stg',el).forEach((n,i)=>n.style.setProperty('--i',i));el.classList.remove('intro');void el.offsetWidth;el.classList.add('intro');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('intro'),1400)}
+const mark=()=>`<svg class="mark" viewBox="24 28 60 50" aria-hidden="true"><path class="m1" d="M30.7 70L33.5 60.5M45 70L51 49.5"/><path class="m2" d="M71.78 29.0C72.75 39.38 83.0 45.99 83.0 61.1C83.0 70.06 77.63 76.2 70.8 76.2C63.97 76.2 58.6 70.06 58.6 60.15C58.6 53.54 60.31 48.82 62.26 43.63C63.24 48.35 64.7 50.71 66.9 51.18C65.68 42.69 67.38 34.19 71.78 29.0Z"/></svg>`;
 const vib=()=>{try{navigator.vibrate?.(12)}catch(e){}};
 
 /* ---------- graphics ---------- */
@@ -800,14 +851,14 @@ function heatCard(o){
   const W=17,pg=hmPage[o.id]||0,t=today(),end=addDays(weekStart(t),6-pg*W*7),start=addDays(end,-(W*7-1)),from=parse(o.from);
   let s='';for(let i=0;i<W*7;i++){const d=addDays(start,i),f=d>t,v=f||d<from?null:o.val(d);s+=`<button class="${f?'lvfut':'lv'+lvl(v)}${+d===+sel?' sel':''}" data-pick="${key(d)}"${f?' disabled':''} aria-label="${fShort(d)}"></button>`}
   const last=end>t?t:end,yr=start.getFullYear()!==last.getFullYear()?{month:'short',day:'numeric',year:'numeric'}:{month:'short',day:'numeric'};
-  return `<section class="card hm-card hab stg" style="${hv(o)}"><div class="hm-head"><div><b>${o.icon?`<i class="ph ph-${o.icon}"></i>`:''}${o.title}</b><small>${fmt(start,yr)} to ${fmt(last,yr)}</small></div>
+  return `<section class="card hm-card hab stg" style="${hv(o)}"><div class="hm-head"><div><b>${o.icon?`<i class="ph-duotone ph-${o.icon}"></i>`:''}${o.title}</b><small>${fmt(start,yr)} to ${fmt(last,yr)}</small></div>
   <div class="hm-nav"><button data-hm="${o.id}" data-dir="1" aria-label="Older"${start<=from?' disabled':''}><i class="ph ph-caret-left"></i></button><button data-hm="${o.id}" data-dir="-1" aria-label="Newer"${pg?'':' disabled'}><i class="ph ph-caret-right"></i></button></div></div>
   <div class="hm-body"><div class="hm-rows">${order().map(i=>`<span>${DN[i][0]}</span>`).join('')}</div><div class="hm-grid">${s}</div></div>${legend()}</section>`;
 }
 function dateBar(){
   const t=today(),d=dayDiff(t,sel),lbl=d===0?'Today':d===-1?'Yesterday':d===1?'Tomorrow':fShort(sel);
   return `<div class="datebar stg"><button data-jump="-7" aria-label="Back one week"><i class="ph ph-caret-double-left"></i></button><button data-jump="-1" aria-label="Previous day"><i class="ph ph-caret-left"></i></button>
-  <button class="db-label" data-act="cal" aria-label="Open calendar"><i class="ph ph-calendar-blank"></i><span>${lbl}</span>${sel.getFullYear()!==t.getFullYear()?`<small>${sel.getFullYear()}</small>`:''}</button>
+  <button class="db-label" data-act="cal" aria-label="Open calendar"><i class="ph-duotone ph-calendar-blank"></i><span>${lbl}</span>${sel.getFullYear()!==t.getFullYear()?`<small>${sel.getFullYear()}</small>`:''}</button>
   <button data-jump="1" aria-label="Next day"><i class="ph ph-caret-right"></i></button><button data-jump="7" aria-label="Forward one week"><i class="ph ph-caret-double-right"></i></button>${d?'<button class="db-today" data-jump="0">Today</button>':''}</div>`;
 }
 
@@ -832,19 +883,19 @@ function insight(items){
 }
 function focusCard(){
   const f=focusInfo();
-  if(!f)return `<article class="blk blue focus-empty stg"><span class="fc-ic"><i class="ph ph-target"></i></span><div><b>Pick one thing to focus on</b><small>Any activity, for days, months, or until you change it.</small></div><button class="btn sm" data-act="focus">Choose</button></article>`;
+  if(!f)return `<article class="blk blue focus-empty stg"><span class="fc-ic"><i class="ph-duotone ph-target"></i></span><div><b>Pick one thing to focus on</b><small>Any activity, for days, months, or until you change it.</small></div><button class="btn sm" data-act="focus">Choose</button></article>`;
   const it=f.it,left=f.e?dayDiff(today(),f.e):null,ends=f.e?fmt(f.e,{day:'numeric',month:'short'}):'',why=it.why;
-  const btn=f.over?'<button class="btn sm" style="background:var(--yellow);color:var(--on-yellow)" data-act="focus">New focus</button>':f.id==='namaz'?`<button class="chip-btn${f.todayDone?' on':''}" data-gotab="islam" data-sub="salah" aria-label="Open salah"><i class="${f.todayDone?'ph-fill ph-check':'ph ph-mosque'}"></i></button>`:f.id==='dhikr'?`<button class="chip-btn${f.todayDone?' on':''}" data-gotab="islam" data-sub="dhikr" aria-label="Open dhikr"><i class="${f.todayDone?'ph-fill ph-check':'ph ph-hand-tap'}"></i></button>`:`<button class="chip-btn${f.todayDone?' on':''}" data-fcheck="${it.id}"${f.todaySched?'':' disabled'} aria-label="Check in ${esc(it.name)} today"><i class="${f.todayDone?'ph-fill ph-check':'ph ph-'+it.icon}"></i></button>`;
+  const btn=f.over?'<button class="btn sm" style="background:var(--yellow);color:var(--on-yellow)" data-act="focus">New focus</button>':f.id==='namaz'?`<button class="chip-btn${f.todayDone?' on':''}" data-gotab="islam" data-sub="salah" aria-label="Open salah"><i class="${f.todayDone?'ph-fill ph-check':'ph-duotone ph-mosque'}"></i></button>`:f.id==='dhikr'?`<button class="chip-btn${f.todayDone?' on':''}" data-gotab="islam" data-sub="dhikr" aria-label="Open dhikr"><i class="${f.todayDone?'ph-fill ph-check':'ph-duotone ph-hand-tap'}"></i></button>`:`<button class="chip-btn${f.todayDone?' on':''}" data-fcheck="${it.id}"${f.todaySched?'':' disabled'} aria-label="Check in ${esc(it.name)} today"><i class="${f.todayDone?'ph-fill ph-check':'ph-duotone ph-'+it.icon}"></i></button>`;
   return `<article class="blk blue stg">
-  <div class="fc-top"><span class="fc-ic"><i class="ph ph-${it.icon}"></i></span><div class="fc-t"><small class="lbl">Focus</small><b>${esc(it.name)}</b></div><button class="fc-edit" data-act="focus">Change</button></div>
+  <div class="fc-top"><span class="fc-ic"><i class="ph-duotone ph-${it.icon}"></i></span><div class="fc-t"><small class="lbl">Focus</small><b>${esc(it.name)}</b></div><button class="fc-edit" data-act="focus">Change</button></div>
   <div class="fc-mid"><div class="fc-day"><b class="num">${f.over?'Done':`Day ${f.day}`}</b><span>${f.over?`${f.len} days`:f.len?`of ${f.len}`:'and counting'}</span></div>${btn}</div>
   ${f.len?`<div class="pbar"><i style="width:${Math.round((f.over?1:f.pct)*100)}%"></i></div>`:''}
   <div class="fc-foot"><span>${f.done} of ${f.due} kept, ${fStreak(f.id)} day streak</span><span>${!f.e?'Until you change it':f.over?`Ended ${ends}`:left===0?'Last day today':`${left} left, ends ${ends}`}</span></div>
-  ${why?`<p class="fc-why"><i class="ph ph-quotes"></i><span>${esc(why)}</span></p>`:''}</article>`;
+  ${why?`<p class="fc-why"><i class="ph-duotone ph-quotes"></i><span>${esc(why)}</span></p>`:''}</article>`;
 }
 function dhikrMini(){
   const k=key(sel),t=dTotal(k),g=S.dhikrGoal;
-  return `<button class="blk yel dmini stg" data-gotab="islam" data-sub="dhikr"><span class="fc-ic"><i class="ph ph-hand-tap"></i></span><div><small class="lbl">Dhikr ${isT()?'today':fShort(sel)}</small><b class="num">${nf(t)}</b><span>of ${nf(g)}</span><div class="pbar"><i style="width:${Math.min(100,t/g*100)}%"></i></div></div><i class="ph ph-caret-right" style="font-size:18px"></i></button>`;
+  return `<button class="blk yel dmini stg" data-gotab="islam" data-sub="dhikr"><span class="fc-ic"><i class="ph-duotone ph-hand-tap"></i></span><div><small class="lbl">Dhikr ${isT()?'today':fShort(sel)}</small><b class="num">${nf(t)}</b><span>of ${nf(g)}</span><div class="pbar"><i style="width:${Math.min(100,t/g*100)}%"></i></div></div><i class="ph ph-caret-right" style="font-size:18px"></i></button>`;
 }
 function namazCard(){
   const k=key(sel),d=nDay(k),t=timesFor(sel),live=isT(),cp=live?currentPrayer(t):null,np=live?nextPrayer():null,stk=nStreak();
@@ -858,19 +909,19 @@ function habitCard(h){
   return `<article class="card hcard hab stg${done?' done':''}${sched(h,sel)?'':' rest'}" style="${hv(h)}"><button class="hit" data-open="${h.id}" aria-label="Open ${esc(h.name)}"></button>
     <div class="hc-top"><h3>${esc(h.name)}</h3>${spark(h)}</div>
     <div class="hc-bot"><div class="hc-val"><b class="num">${stk}</b><span>${stk===1?'day':'days'}</span>${sub?`<small>${sub}</small>`:''}</div>
-    <button class="chip-btn" data-check="${h.id}"${due?'':' disabled'} aria-label="Check in ${esc(h.name)}" style="--p:${Math.min(1,c/h.target)}">${multi?'<svg class="ring" viewBox="0 0 54 54"><rect x="1.5" y="1.5" width="51" height="51" rx="13" pathLength="1"/></svg>':''}<i class="${done?'ph-fill ph-check':'ph ph-'+h.icon}"></i></button></div></article>`;
+    <button class="chip-btn" data-check="${h.id}"${due?'':' disabled'} aria-label="Check in ${esc(h.name)}" style="--p:${Math.min(1,c/h.target)}">${multi?'<svg class="ring" viewBox="0 0 54 54"><rect x="1.5" y="1.5" width="51" height="51" rx="13" pathLength="1"/></svg>':''}<i class="${done?'ph-fill ph-check':'ph-duotone ph-'+h.icon}"></i></button></div></article>`;
 }
 function renderToday(isIntro){
   const items=dashItems(),n=items.length,dn=items.filter(i=>i.done).length,pct=n?Math.round(items.reduce((a,x)=>a+x.v,0)/n*100):0,ins=insight(items),hs=H.filter(h=>h.pin);
   const label=!n?'Nothing due':isFut(sel)?'Upcoming':!isT()?`${dn} of ${n} done`:pct===0?'Fresh start':pct<40?'Warming up':pct<75?'Building heat':pct<100?'Almost there':'All done today';
   const el=$('#v-today');
   el.innerHTML=`<header class="top stg"><div><p class="eyebrow">${fmt(sel,{day:'numeric',month:'long',year:'numeric'})}</p><h1 class="title">${isT()?greet():fmt(sel,{weekday:'long'})}</h1></div>
-  <div class="top-r">${S.islamic&&S.dhikrBar?`<button class="pill" data-gotab="islam" data-sub="dhikr" aria-label="Dhikr today"><i class="ph ph-hand-tap"></i>${dBadge()}</button>`:''}<button class="add-btn" data-act="add" aria-label="New activity"><i class="ph ph-plus"></i></button></div></header>
+  <div class="top-r">${S.islamic&&S.dhikrBar?`<button class="pill" data-gotab="islam" data-sub="dhikr" aria-label="Dhikr today"><i class="ph-duotone ph-hand-tap"></i>${dBadge()}</button>`:''}<button class="add-btn" data-act="add" aria-label="New activity"><i class="ph ph-plus"></i></button></div></header>
   ${dateBar()}${focusCard()}
-  ${gauge('g-today',items,`<div class="g-num"><b class="num" data-count="${pct}">${gmem['g-today']?.n??0}</b><span>%</span></div><p class="g-label">${label}</p><div class="g-icons">${items.map(x=>`<i class="${x.done?'ph-fill':'ph'} ph-${x.icon} hab${x.done?' on':''}" style="${hv(x)}"></i>`).join('')}</div>`)}
-  <p class="insight stg"><i class="ph ph-${ins.icon}"></i><span>${ins.html}</span></p>
+  ${gauge('g-today',items,`<div class="g-num"><b class="num" data-count="${pct}">${gmem['g-today']?.n??0}</b><span>%</span></div><p class="g-label">${label}</p><div class="g-icons">${items.map(x=>`<i class="${x.done?'ph-fill':'ph-duotone'} ph-${x.icon} hab${x.done?' on':''}" style="${hv(x)}"></i>`).join('')}</div>`)}
+  <p class="insight stg"><i class="ph-duotone ph-${ins.icon}"></i><span>${ins.html}</span></p>
   ${S.islamic&&D.pin?dhikrMini():''}${NZ()&&P.pin?namazCard():''}
-  ${hs.length?`<div class="grid">${hs.map(habitCard).join('')}</div>`:`<div class="empty stg"><i class="ph ph-flame"></i><h3>Add your first activity</h3><p>Gym, reading, water, quitting something. Anything you want to keep alive.</p><button class="btn primary" data-act="add"><i class="ph ph-plus"></i>New activity</button></div>`}
+  ${hs.length?`<div class="grid">${hs.map(habitCard).join('')}</div>`:`<div class="empty stg"><i class="ph-duotone ph-flame"></i><h3>Add your first activity</h3><p>Gym, reading, water, quitting something. Anything you want to keep alive.</p><button class="btn primary" data-act="add"><i class="ph ph-plus"></i>New activity</button></div>`}
   <button class="link-btn stg" data-act="customize"><i class="ph ph-sliders-horizontal"></i>Customize dashboard</button>`;
   animGauge('g-today');if(isIntro)intro(el);
 }
@@ -878,15 +929,15 @@ function renderToday(isIntro){
 /* ---------- Islamic tab: Salah + Dhikr ---------- */
 const prayVal=d=>{const k=key(d);if(k<P.created)return null;const s=nDay(k);return(s.pr+s.ot+s.kh)/15};
 function salahHTML(){
-  if(!P.enabled)return `<div class="empty card stg" style="margin-top:16px"><i class="ph ph-mosque"></i><h3>Track your five daily prayers</h3><p>Local prayer times, a tap for each prayer, on time and khushu.</p><button class="btn primary" data-act="namaz-on">Turn on</button></div>`;
+  if(!P.enabled)return `<div class="empty card stg" style="margin-top:16px"><i class="ph-duotone ph-mosque"></i><h3>Track your five daily prayers</h3><p>Local prayer times, a tap for each prayer, on time and khushu.</p><button class="btn primary" data-act="namaz-on">Turn on</button></div>`;
   const k=key(sel),t=timesFor(sel),d=nDay(k),live=isT(),fut=isFut(sel),h=nowH(),cp=live?currentPrayer(t):null,stk=nStreak(),pf=nStreak(true),lg=nLongest(),np=live?nextPrayer():null;
   const list=[...PR,...(P.tahajjud?['tahajjud']:[])];
   return `${dateBar()}
   ${heatCard({id:'namaz',title:'Salah consistency',icon:'mosque',hue:P.hue,sat:P.sat,from:P.created,val:prayVal})}
   <div class="tiles hab stg" style="${hv(P)}">
-    <div class="card tile${stk?'':' zero'}"><small>Streak<i class="ph ph-flame"></i></small><div class="t-val">${flame('mini')}<b class="num">${stk}</b></div><span>Longest ${lg} ${lg===1?'day':'days'}</span></div>
-    <div class="card tile"><small>Perfect run<i class="ph ph-sparkle"></i></small><b class="num">${pf}</b><span>Prayed, on time, khushu</span></div></div>
-  ${np?`<p class="insight stg"><i class="ph ph-clock"></i><span><b>${PN[np.p]}</b> at ${clock(np.at)}, in ${inT(np.in)}.</span></p>`:!t?`<p class="insight stg"><i class="ph ph-map-pin"></i><span>Set your location to get prayer times.</span></p>`:''}
+    <div class="card tile${stk?'':' zero'}"><small>Streak<i class="ph-duotone ph-flame"></i></small><div class="t-val">${flame('mini')}<b class="num">${stk}</b></div><span>Longest ${lg} ${lg===1?'day':'days'}</span></div>
+    <div class="card tile"><small>Perfect run<i class="ph-duotone ph-sparkle"></i></small><b class="num">${pf}</b><span>Prayed, on time, khushu</span></div></div>
+  ${np?`<p class="insight stg"><i class="ph-duotone ph-clock"></i><span><b>${PN[np.p]}</b> at ${clock(np.at)}, in ${inT(np.in)}.</span></p>`:!t?`<p class="insight stg"><i class="ph-duotone ph-map-pin"></i><span>Set your location to get prayer times.</span></p>`:''}
   <div class="sec-h stg"><span>${live?'Today':fShort(sel)}</span><small>${fut?'Upcoming':d.perfect?'All aligned':d.all?'All prayed, something missing':`${5-d.pr} left`}</small></div>
   <div class="hab stg" style="${hv(P)}">${stats3(d)}</div>
   <div class="pr-leg stg hab" style="${hv(P)}"><span><i class="ph-fill ph-check-circle" style="color:var(--c)"></i>Prayed</span><span><i class="ph-fill ph-clock" style="color:var(--ot)"></i>On time</span><span><i class="ph-fill ph-heart" style="color:var(--kh)"></i>Khushu</span></div>
@@ -894,12 +945,12 @@ function salahHTML(){
     const status=b&1?(b===7?'All aligned':'Prayed'):fut?'Upcoming':live&&cp===p?'Now':live&&t&&t[p]>h?`in ${inT(t[p]-h)}`:opt?'Optional':'Not marked';
     return `<div class="prow stg${cp===p?' now':''}${opt?' opt':''}"><div class="pr-info"><b>${PN[p]}${cp===p?'<span class="tag">Now</span>':''}</b><span>${t?clock(t[p]):'--'}, ${status}</span></div>
     <div class="pr-btns">${[[1,'check','Prayed'],[2,'clock','On time'],[4,'heart','Khushu']].map(([bit,ic,lb])=>`<button class="pb b${bit}${b&bit?' on':''}" data-pray="${p}" data-bit="${bit}" aria-pressed="${!!(b&bit)}" aria-label="${lb} ${PN[p]}"${can?'':' disabled'}><i class="${b&bit?'ph-fill':'ph'} ph-${ic}"></i></button>`).join('')}</div></div>`}).join('')}</div>
-  <button class="link-btn stg" data-tab="settings"><i class="ph ph-gear"></i>Location, method and reminders</button>`;
+  <button class="link-btn stg" data-tab="settings"><i class="ph-duotone ph-gear"></i>Location, method and reminders</button>`;
 }
 function dhikrHTML(){
   const k=key(sel),t=dTotal(k),g=S.dhikrGoal,live=isT();
   return `${dateBar()}
-  <div class="blk blue stg"><small class="lbl">Dhikr ${live?'today':fShort(sel)}</small><div class="fc-mid" style="margin:10px 0 12px"><div class="fc-day"><b class="num">${nf(t)}</b><span>of ${nf(g)}</span></div>${D.sel&&dItem(D.sel)&&live?`<button class="chip-btn" data-dopen="${D.sel}" aria-label="Continue counting"><i class="ph ph-hand-tap"></i></button>`:''}</div><div class="pbar"><i style="width:${Math.min(100,t/g*100)}%"></i></div><div class="fc-foot"><span>${t>=g?'Daily goal reached':`${nf(Math.max(0,g-t))} to go`}</span><span>${S.dhikrBar?'Shown in status bar':''}</span></div></div>
+  <div class="blk blue stg"><small class="lbl">Dhikr ${live?'today':fShort(sel)}</small><div class="fc-mid" style="margin:10px 0 12px"><div class="fc-day"><b class="num">${nf(t)}</b><span>of ${nf(g)}</span></div>${D.sel&&dItem(D.sel)&&live?`<button class="chip-btn" data-dopen="${D.sel}" aria-label="Continue counting"><i class="ph-duotone ph-hand-tap"></i></button>`:''}</div><div class="pbar"><i style="width:${Math.min(100,t/g*100)}%"></i></div><div class="fc-foot"><span>${t>=g?'Daily goal reached':`${nf(Math.max(0,g-t))} to go`}</span><span>${S.dhikrBar?'Shown in status bar':''}</span></div></div>
   <div class="sec-h stg"><span>Your dhikr</span><button class="btn sm ghost" data-act="dadd"><i class="ph ph-plus"></i>Add</button></div>
   ${D.items.map(x=>{const c=dCnt(k,x.id),fo=D.focus===x.id,sk=dStreak(x);return `<div class="card dk stg${x.target&&c>=x.target?' done':''}${fo?' fo':''}"><button class="hit" data-dopen="${x.id}" aria-label="Count ${esc(x.tr)}"></button><div class="dk-l"><p class="ar" lang="ar">${esc(x.ar)}</p><span>${esc(x.tr)}</span>${x.en?`<small>${esc(x.en)}</small>`:''}<div class="dk-m">${focusBtn(x)}${sk?`<em>${flame('mini')}${sk} ${sk===1?'day':'days'}</em>`:''}</div></div><div class="dk-r"><b class="num">${nf(c)}</b><small>${x.target?`of ${x.target}`:'no limit'}</small></div></div>`}).join('')}
   <p class="note stg" style="text-align:center">Paste your own from any Quran or dua app with Add.</p>`;
@@ -907,7 +958,7 @@ function dhikrHTML(){
 const focusBtn=x=>{const fo=D.focus===x.id;return `<button class="dk-f${fo?' on':''}" data-dfocus="${x.id}" aria-pressed="${fo}"><i class="ph${fo?'-fill':''} ph-target"></i>${fo?'In status bar':'Focus'}</button>`};
 function renderIslam(isIntro){
   const el=$('#v-islam');
-  el.innerHTML=`<header class="top stg"><div><p class="eyebrow">${hijri(sel)}</p><h1 class="title">Islamic</h1></div>${isub==='salah'&&P.enabled?`<button class="pill" data-act="location"><i class="ph ph-map-pin"></i>${esc(P.city||'Set location')}</button>`:''}</header>
+  el.innerHTML=`<header class="top stg"><div><p class="eyebrow">${hijri(sel)}</p><h1 class="title">Islamic</h1></div>${isub==='salah'&&P.enabled?`<button class="pill" data-act="location"><i class="ph-duotone ph-map-pin"></i>${esc(P.city||'Set location')}</button>`:''}</header>
   <div class="segc full stg">${[['salah','Salah'],['dhikr','Dhikr']].map(([v,l])=>`<button class="${isub===v?'on':''}" data-isub="${v}">${l}</button>`).join('')}</div>
   ${isub==='salah'?salahHTML():dhikrHTML()}`;
   if(isIntro)intro(el);
@@ -918,7 +969,7 @@ function openCounter(id){if(!isT())sel=today();D.sel=id;save();renderCounter();c
 function closeCounter(){if(dAuto)toggleAuto();$('#counter').classList.remove('open');nativeVol();if(!cur)$('#app').classList.remove('in-detail');refresh()}
 function renderCounter(){
   const x=dItem(D.sel);if(!x)return;
-  $('#counter').innerHTML=`<header class="bar"><button class="icon-btn" data-act="cback" aria-label="Back"><i class="ph ph-caret-left"></i></button><div class="bar-title"><i class="ph ph-hand-tap" style="color:var(--yellow)"></i><span>Dhikr</span></div><button class="icon-btn" data-act="dedit" aria-label="Edit dhikr"><i class="ph ph-pencil-simple"></i></button></header>
+  $('#counter').innerHTML=`<header class="bar"><button class="icon-btn" data-act="cback" aria-label="Back"><i class="ph ph-caret-left"></i></button><div class="bar-title"><i class="ph-duotone ph-hand-tap" style="color:var(--yellow)"></i><span>Dhikr</span></div><button class="icon-btn" data-act="dedit" aria-label="Edit dhikr"><i class="ph ph-pencil-simple"></i></button></header>
   <div class="dz-text"><p class="ar" lang="ar">${esc(x.ar)}</p><p class="tr">${esc(x.tr)}</p>${x.en?`<p class="mean">${esc(x.en)}</p>`:''}<div style="margin-top:12px">${focusBtn(x)}</div></div>
   <button class="dz-tap" data-act="dtap" aria-label="Count one"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="45"/><circle class="fil" id="dz-ring" cx="50" cy="50" r="45" pathLength="1"/></svg><div class="dz-n" id="dz-n"><b class="num"></b><small></small></div></button>
   <div class="dz-ctl"><button data-act="dminus" aria-label="Undo one"><i class="ph ph-arrow-u-up-left"></i></button><button data-act="dauto" class="${dAuto?'on':''}" aria-label="Auto count"><i class="ph${dAuto?'-fill ph-pause':' ph-play'}"></i>${S.autoSec}s</button><button data-act="dreset" aria-label="Reset today"><i class="ph ph-arrow-counter-clockwise"></i></button></div>
@@ -977,19 +1028,19 @@ function renderStats(isIntro){
   let s=0,n=0,full=0,act=0;for(let d=p.s;d<=p.e&&d<=t;d=addDays(d,1)){const v=score(d,list);if(v==null)continue;n++;s+=v;if(v>=1)full++;if(v>0)act++}
   const brk=list.map(a=>{let s=0,n=0;for(let d=p.s;d<=p.e&&d<=t;d=addDays(d,1)){const v=a.v(d);if(v!=null){s+=v;n++}}return{a,v:n?s/n:null}});
   el.innerHTML=`<header class="top stg"><div><p class="eyebrow">Growth over time</p><h1 class="title">Stats</h1></div></header>
-  <div class="st-bar stg"><button class="act-btn${one?' hab':''}" data-act="spick"${one?` style="${hv(one)}"`:''}><i class="ph ph-${one?one.icon:'funnel'}"${one?' style="color:var(--c)"':''}></i><span>${esc(lbl)}</span><i class="ph ph-caret-down"></i></button></div>
+  <div class="st-bar stg"><button class="act-btn${one?' hab':''}" data-act="spick"${one?` style="${hv(one)}"`:''}><i class="ph-duotone ph-${one?one.icon:'funnel'}"${one?' style="color:var(--c)"':''}></i><span>${esc(lbl)}</span><i class="ph ph-caret-down"></i></button></div>
   <div class="segc stg" style="background:var(--surface)">${[['week','Week'],['month','Month'],['quarter','3 months'],['year','Year']].map(([v,l])=>`<button class="${st.r===v?'on':''}" data-sr="${v}" style="${st.r===v?'background:var(--bg)':''}">${l}</button>`).join('')}</div>
   <div class="st-nav stg"><b>${p.lbl}</b><div><button data-so="1" aria-label="Earlier"${p.s<=parse(firstDay())?' disabled':''}><i class="ph ph-caret-left"></i></button><button data-so="-1" aria-label="Later"${st.off?'':' disabled'}><i class="ph ph-caret-right"></i></button></div></div>
   <section class="card graph stg${one?' hab':''}"${one?` style="${hv(one)}"`:''}>${graph(p,list)}${st.r==='year'||st.r==='week'?'':legend()}</section>
   <div class="stiles stg"><div class="card stile"><b class="num">${n?Math.round(s/n*100):0}%</b><small>Average</small></div><div class="card stile"><b class="num">${full}</b><small>Full days</small></div><div class="card stile"><b class="num">${act}</b><small>Active days</small></div></div>
-  <section class="card brk stg"><div class="rec-h" style="padding-top:12px">Breakdown</div>${brk.map(({a,v})=>`<div class="brk-r hab" style="${hv(a)}"><span class="ic"><i class="ph ph-${a.icon}"></i></span><div><b>${esc(a.name)}</b><div class="pbar"><i style="width:${v==null?0:Math.round(v*100)}%"></i></div></div><em>${v==null?'--':Math.round(v*100)+'%'}</em></div>`).join('')||'<p class="note">Nothing tracked yet.</p>'}</section>`;
+  <section class="card brk stg"><div class="rec-h" style="padding-top:12px">Breakdown</div>${brk.map(({a,v})=>`<div class="brk-r hab" style="${hv(a)}"><span class="ic"><i class="ph-duotone ph-${a.icon}"></i></span><div><b>${esc(a.name)}</b><div class="pbar"><i style="width:${v==null?0:Math.round(v*100)}%"></i></div></div><em>${v==null?'--':Math.round(v*100)+'%'}</em></div>`).join('')||'<p class="note">Nothing tracked yet.</p>'}</section>`;
   if(isIntro)intro(el);
 }
 function openPicker(){openSheet(head('Activities')+'<div class="sheet-body" id="pk" style="gap:4px"></div>');renderPicker()}
 function renderPicker(){
   const a=acts(),s=S.statSel.filter(id=>a.some(x=>x.id===id)),allOn=!s.length;
-  $('#pk').innerHTML=`<button class="pick-r${allOn?' on':''}" data-sact="all"><span class="ic" style="background:var(--cd);color:var(--yellow)"><i class="ph ph-squares-four"></i></span><span>All activity</span><i class="ph${allOn?'-fill ph-check-square':' ph-square'}"></i></button>`+
-  a.map(x=>{const on=s.includes(x.id);return `<button class="pick-r hab${on?' on':''}" style="${hv(x)}" data-sact="${x.id}"><span class="ic"><i class="ph ph-${x.icon}"></i></span><span>${esc(x.name)}</span><i class="ph${on?'-fill ph-check-square':' ph-square'}"></i></button>`}).join('')+
+  $('#pk').innerHTML=`<button class="pick-r${allOn?' on':''}" data-sact="all"><span class="ic" style="background:var(--cd);color:var(--yellow)"><i class="ph-duotone ph-squares-four"></i></span><span>All activity</span><i class="ph${allOn?'-fill ph-check-square':' ph-square'}"></i></button>`+
+  a.map(x=>{const on=s.includes(x.id);return `<button class="pick-r hab${on?' on':''}" style="${hv(x)}" data-sact="${x.id}"><span class="ic"><i class="ph-duotone ph-${x.icon}"></i></span><span>${esc(x.name)}</span><i class="ph${on?'-fill ph-check-square':' ph-square'}"></i></button>`}).join('')+
   '<button class="btn primary wide" style="margin-top:14px" data-act="close">Show</button>';
 }
 
@@ -1007,7 +1058,7 @@ function renderSettings(isIntro){
     <button class="row row-btn" data-act="customize"><div><b>Customize Today</b><small>Choose and order what shows on the dashboard</small></div><span class="v"><i class="ph ph-caret-right"></i></span></button>
     <div class="row"><div><b>Reminders</b><small>At each activity's times, only when not done yet</small></div>${tog('data-tog','notify',S.notify)}</div>
     ${NATIVE?`<button class="row row-btn" data-act="exact"><div><b>Exact reminder times</b><small>Allow alarms so prayer and activity reminders ring on the minute</small></div><span class="v"><i class="ph ph-caret-right"></i></span></button>`:''}
-    <div class="row" style="gap:10px"><button class="btn ghost" style="flex:1;background:var(--well)" data-act="testnotif"><i class="ph ph-bell"></i>Preview</button><button class="btn ghost" style="flex:1;background:var(--well)" data-act="testalarm"><i class="ph ph-alarm"></i>Alarm</button></div></div>
+    <div class="row" style="gap:10px"><button class="btn ghost" style="flex:1;background:var(--well)" data-act="testnotif"><i class="ph-duotone ph-bell"></i>Preview</button><button class="btn ghost" style="flex:1;background:var(--well)" data-act="testalarm"><i class="ph-duotone ph-alarm"></i>Alarm</button></div></div>
   <div class="card sgroup isl stg"><h3>Islamic</h3>
     <div class="row"><div><b>Islamic features</b><small>Salah times and tracking, dhikr counter</small></div>${tog('data-tog','islamic',S.islamic)}</div></div>
   ${S.islamic?`<div class="card sgroup stg"><h3>Salah</h3>
@@ -1030,7 +1081,12 @@ function renderSettings(isIntro){
     <div class="row"><b>Mode</b>${seg('data-set','theme',S.theme,[['dark','Dark'],['light','Light'],['auto','Auto']])}</div>
     <div class="row"><b>Week starts</b>${seg('data-set','weekStart',S.weekStart,[[1,'Mon'],[0,'Sun']])}</div>
     <div class="row col"><div><b>Animations</b><small>Lite stops looping flames and particles. Off removes all motion and saves the most battery.</small></div>${seg('data-set','anim',S.anim,[['full','Full'],['lite','Lite'],['off','Off']])}</div></div>
-  <div class="card sgroup stg"><h3>Data</h3><p class="note">Everything stays on this device. No account, no login, no cloud.</p><div class="row"><button class="btn ghost danger wide" style="background:var(--well)" data-act="reset">Erase all data</button></div></div>`;
+  <div class="card sgroup stg"><h3>Data</h3><p class="note">Everything stays on this device. No account, no login, no cloud. Save a backup before you change phones or reinstall.</p>
+    <button class="row row-btn" data-act="backup"><div><b>Save a backup</b><small>${S.lastBackup?`Last saved ${fmt(parse(S.lastBackup),{day:'numeric',month:'short',year:'numeric'})}`:'One file with all your streaks and settings'}</small></div><span class="v"><i class="ph ph-download-simple"></i></span></button>
+    <button class="row row-btn" data-act="restore"><div><b>Restore a backup</b><small>Bring everything back from a saved file</small></div><span class="v"><i class="ph ph-upload-simple"></i></span></button>
+    ${hasPrev()?'<button class="row row-btn" data-act="rundo"><div><b>Undo last restore</b><small>Go back to what was here before</small></div><span class="v"><i class="ph ph-arrow-counter-clockwise"></i></span></button>':''}
+    <div class="row"><button class="btn ghost danger wide" style="background:var(--well)" data-act="reset">Erase all data</button></div></div>
+  <div class="brand stg">${mark()}<span>Stride Up ${VERSION}</span></div>`;
   if(isIntro)intro(el);
 }
 
@@ -1049,17 +1105,17 @@ function renderDetail(isIntro){
   const stk=streak(h),lg=longest(h),r=rate30(h),el=$('#detail'),k=key(sel),c=h.log[k]||0,done=c>=h.target,due=sched(h,sel),fut=isFut(sel),live=isT(),av=avgLog(h),nAt=Object.keys(h.at||{}).length,fi=focusInfo(),inF=fi&&fi.id===h.id,ds=fShort(sel);
   const lbl=fut?'Not yet':!due?'Rest day':done?(live?'Done today. Tap to undo':`Logged ${ds}. Tap to undo`):h.target>1?`${live?'Check in':'Log'} (${c} of ${h.target})`:live?'Check in today':`Log ${ds}`;
   el.className='view detail hab'+(el.classList.contains('open')?' open':'');el.style.cssText=hv(h);
-  el.innerHTML=`<header class="bar"><button class="icon-btn" data-act="back" aria-label="Back"><i class="ph ph-caret-left"></i></button><div class="bar-title"><i class="ph ph-${h.icon}" style="color:var(--c)"></i><span>${esc(h.name)}</span></div><button class="icon-btn" data-act="edit" aria-label="Edit"><i class="ph ph-pencil-simple"></i></button></header>
-  ${h.why?`<div class="card why stg"><i class="ph ph-quotes"></i><div><small>Why I started</small>${esc(h.why)}</div></div>`:''}
+  el.innerHTML=`<header class="bar"><button class="icon-btn" data-act="back" aria-label="Back"><i class="ph ph-caret-left"></i></button><div class="bar-title"><i class="ph-duotone ph-${h.icon}" style="color:var(--c)"></i><span>${esc(h.name)}</span></div><button class="icon-btn" data-act="edit" aria-label="Edit"><i class="ph ph-pencil-simple"></i></button></header>
+  ${h.why?`<div class="card why stg"><i class="ph-duotone ph-quotes"></i><div><small>Why I started</small>${esc(h.why)}</div></div>`:''}
   ${heatCard({id:h.id,title:esc(h.name),icon:h.icon,hue:h.hue,sat:h.sat,from:h.created,val:d=>sched(h,d)?Math.min(1,(h.log[key(d)]||0)/h.target):null})}
   ${dateBar()}
   <button class="btn ${done?'ghost':'tint'} wide stg" style="margin-bottom:12px" data-check="${h.id}"${due&&!fut?'':' disabled'}><i class="ph ${done?'ph-arrow-counter-clockwise':'ph-check'}"></i>${lbl}</button>
   <div class="tiles stg">
-    <div class="card tile${stk?'':' zero'}"><small>Streak<i class="ph ph-flame"></i></small><div class="t-val">${flame('mini')}<b class="num">${stk}</b></div><span>Longest ${lg} ${lg===1?'day':'days'}</span></div>
-    <div class="card tile"><small>Total check-ins<i class="ph ph-check-circle"></i></small><b class="num">${total(h)}</b><span>Started ${fmt(parse(h.created),{month:'short',day:'numeric',year:'numeric'})}</span></div>
-    <div class="card tile"><small>Avg. log time<i class="ph ph-clock-countdown"></i></small><b class="num t-sm">${av==null?'--':clock(av)}</b><span>${nAt?`From ${nAt} timed logs`:'Logged from now on'}</span></div>
-    ${h.goal?`<div class="card tile"><small>Goal progress<i class="ph ph-trophy"></i></small><b class="num">${Math.round(Math.min(stk,h.goal)/h.goal*100)}<em>%</em></b><div class="pbar"><i style="width:${Math.min(100,stk/h.goal*100)}%"></i></div></div>`:`<div class="card tile"><small>30-day rate<i class="ph ph-target"></i></small><b class="num">${r}<em>%</em></b><div class="pbar"><i style="width:${r}%"></i></div></div>`}</div>
-  <button class="btn ghost wide stg" data-act="${inF?'focus':'focus-this'}"><i class="ph${inF?'-fill':''} ph-target" style="color:var(--c)"></i>${inF?(fi.over?'Focus completed':`In focus, day ${fi.day}${fi.len?` of ${fi.len}`:''}`):'Focus on this'}</button>
+    <div class="card tile${stk?'':' zero'}"><small>Streak<i class="ph-duotone ph-flame"></i></small><div class="t-val">${flame('mini')}<b class="num">${stk}</b></div><span>Longest ${lg} ${lg===1?'day':'days'}</span></div>
+    <div class="card tile"><small>Total check-ins<i class="ph-duotone ph-check-circle"></i></small><b class="num">${total(h)}</b><span>Started ${fmt(parse(h.created),{month:'short',day:'numeric',year:'numeric'})}</span></div>
+    <div class="card tile"><small>Avg. log time<i class="ph-duotone ph-clock-countdown"></i></small><b class="num t-sm">${av==null?'--':clock(av)}</b><span>${nAt?`From ${nAt} timed logs`:'Logged from now on'}</span></div>
+    ${h.goal?`<div class="card tile"><small>Goal progress<i class="ph-duotone ph-trophy"></i></small><b class="num">${Math.round(Math.min(stk,h.goal)/h.goal*100)}<em>%</em></b><div class="pbar"><i style="width:${Math.min(100,stk/h.goal*100)}%"></i></div></div>`:`<div class="card tile"><small>30-day rate<i class="ph-duotone ph-target"></i></small><b class="num">${r}<em>%</em></b><div class="pbar"><i style="width:${r}%"></i></div></div>`}</div>
+  <button class="btn ghost wide stg" data-act="${inF?'focus':'focus-this'}"><i class="ph-${inF?'fill':'duotone'} ph-target" style="color:var(--c)"></i>${inF?(fi.over?'Focus completed':`In focus, day ${fi.day}${fi.len?` of ${fi.len}`:''}`):'Focus on this'}</button>
   <button class="card sub-row stg" data-act="edit"><div><b>Reminders</b><small>${h.times.length?h.times.map(clockS).join(', '):'Off'}, ${daysLabel(h.days)}${h.alert==='alarm'?', alarm':''}</small></div><i class="ph ph-caret-right" style="color:var(--muted)"></i></button>
   ${records(h)}`;
   if(isIntro)intro(el);
@@ -1067,7 +1123,7 @@ function renderDetail(isIntro){
 
 /* ---------- tabs + refresh ---------- */
 const tabs=()=>[['today','house'],...(S.islamic?[['islam','mosque']]:[]),['stats','chart-bar'],['settings','sliders-horizontal']];
-function renderNav(){const ts=tabs(),i=Math.max(0,ts.findIndex(x=>x[0]===tab));$('#nav').innerHTML=`<span class="nav-ind" style="--ti:${i}"></span>`+ts.map(([t,ic])=>`<button class="${t===tab?'on':''}" data-tab="${t}" aria-label="${t}"><i class="ph${t===tab?'-fill':''} ph-${ic}"></i></button>`).join('')}
+function renderNav(){const ts=tabs(),i=Math.max(0,ts.findIndex(x=>x[0]===tab));$('#nav').innerHTML=`<span class="nav-ind" style="--ti:${i}"></span>`+ts.map(([t,ic])=>`<button class="${t===tab?'on':''}" data-tab="${t}" aria-label="${t}"><i class="ph${t===tab?'-fill':'-duotone'} ph-${ic}"></i></button>`).join('')}
 function setTab(t){
   if(t==='islam'&&!S.islamic)t='today';
   if(cur)closeDetail();if($('#counter').classList.contains('open'))closeCounter();closeSheet();tab=t;
@@ -1106,26 +1162,28 @@ function openFocus(f){
 function renderFocus(){
   const f=fdraft,opts=focusOpts(),keep=S.focus&&S.focus.id===f.id,start=keep?parse(S.focus.start):today(),e=fEnd({...f,start:key(start)});
   $('#fs').innerHTML=`<p class="note" style="padding:0">One thing at a time. It stays on top of Today and in the pinned notification until the time is up or you change it.</p>
-  <div class="fld"><span>What to focus on</span><div class="fopts">${opts.map(o=>`<button class="fopt hab${f.id===o.id?' on':''}" style="${hv(o)}" data-fid="${o.id}"><span class="ic"><i class="ph ph-${o.icon}"></i></span><span>${esc(o.name)}</span></button>`).join('')}</div></div>
+  <div class="fld"><span>What to focus on</span><div class="fopts">${opts.map(o=>`<button class="fopt hab${f.id===o.id?' on':''}" style="${hv(o)}" data-fid="${o.id}"><span class="ic"><i class="ph-duotone ph-${o.icon}"></i></span><span>${esc(o.name)}</span></button>`).join('')}</div></div>
   <div class="fld"><span>For how long</span><div class="chips wrap">${FPRE.map(([m,n,l])=>`<button class="chip${f.mode===m&&(m==='open'||f.n===n)?' on':''}" data-fpre="${m},${n}">${l}</button>`).join('')}</div></div>
   ${f.mode==='open'?'':`<div class="fld"><span>Custom length</span><div class="row2"><div class="step"><button data-fstep="-1" aria-label="Less"><i class="ph ph-minus"></i></button><b class="num">${f.n}</b><button data-fstep="1" aria-label="More"><i class="ph ph-plus"></i></button></div>${seg('data-fmode','mode',f.mode,[['days','Days'],['months','Months']])}</div></div>`}
-  <div class="f-sum"><i class="ph ph-calendar-dots"></i><span>${keep?'Started':'Starts'} <b>${fmt(start,{day:'numeric',month:'short'})}</b>, ${e?`ends <b>${fmt(e,{day:'numeric',month:'short',year:'numeric'})}</b>`:'runs <b>until you change it</b>'}</span></div>
+  <div class="f-sum"><i class="ph-duotone ph-calendar-dots"></i><span>${keep?'Started':'Starts'} <b>${fmt(start,{day:'numeric',month:'short'})}</b>, ${e?`ends <b>${fmt(e,{day:'numeric',month:'short',year:'numeric'})}</b>`:'runs <b>until you change it</b>'}</span></div>
   <div class="actions">${S.focus?'<button class="btn ghost danger" data-act="fend">End focus</button>':''}<button class="btn primary" data-act="fsave">${S.focus&&keep?'Save focus':'Start focus'}</button></div>`;
 }
 function saveFocus(){const f=fdraft,keep=S.focus&&S.focus.id===f.id;S.focus={id:f.id,mode:f.mode,n:f.mode==='open'?0:f.n,start:keep?S.focus.start:key(today())};save();closeSheet();refresh();toast('Focus set')}
+const hs=([hue,sat])=>({hue,sat});
 function openEdit(id){
   const h=id&&H.find(x=>x.id===id);
-  draft=h?{...h,days:[...h.days],times:[...h.times]}:{id:null,name:'',why:'',icon:'barbell',hue:22,sat:60,target:1,days:[0,1,2,3,4,5,6],times:['08:00'],alert:'notify',goal:0,pin:true};
+  draft=h?{...h,days:[...h.days],times:[...h.times]}:{id:null,name:'',why:'',icon:'barbell',...hs(freshColor()),target:1,days:[0,1,2,3,4,5,6],times:['08:00'],alert:'notify',goal:0,pin:true};
   const d=draft;
   openSheet(head(d.id?'Edit activity':'New activity')+`<div class="sheet-body hab" id="ed">
     <div class="pv"><span class="chip-btn"><i id="pv-ico"></i></span><div><b id="pv-name"></b><small id="pv-sub"></small></div></div>
-    ${d.id?'':`<div class="fld"><span>Quick start</span><div class="chips">${TPL.map((t,i)=>`<button class="chip" data-tpl="${i}"><i class="ph ph-${t[1]}"></i>${t[0]}</button>`).join('')}</div></div>`}
+    ${d.id?'':`<div class="fld"><span>Quick start</span><div class="chips">${TPL.map((t,i)=>`<button class="chip" data-tpl="${i}"><i class="ph-duotone ph-${t[1]}"></i>${t[0]}</button>`).join('')}</div></div>`}
     <label class="fld"><span>Name</span><input class="txt" data-f="name" maxlength="40" placeholder="Gym, Read 10 pages, Quit smoking" autocomplete="off"></label>
     <label class="fld"><span>Why (optional)</span><textarea class="txt" data-f="why" maxlength="200" placeholder="What this helps you build or overcome. Shown with reminders."></textarea></label>
-    <div class="fld"><span>Icon</span><div class="icons">${ICONS.map(i=>`<button data-icon="${i}" aria-label="${i}"><i class="ph ph-${i}"></i></button>`).join('')}</div></div>
-    <div class="fld"><span>Color</span><div class="swatches">${PAL.map(p=>`<button class="sw" data-pal="${p}" style="--h:${p[0]};--s:${p[1]}%" aria-label="Preset color"></button>`).join('')}</div>
-      <label class="slider">Hue<input type="range" class="r-hue" min="0" max="360" data-f="hue"></label>
-      <label class="slider">Saturation<input type="range" class="r-sat" min="8" max="75" data-f="sat"></label></div>
+    <div class="fld"><span>Icon</span><div class="icons">${ICONS.map(i=>`<button data-icon="${i}" aria-label="${i}"><i class="ph-duotone ph-${i}"></i></button>`).join('')}</div></div>
+    <div class="fld"><span>Color</span><div class="swatches">${PAL.map(p=>{const u=H.some(h=>h.id!==d.id&&palDist(p,[h.hue,h.sat])<16);return `<button class="sw${u?' used':''}" data-pal="${p[0]},${p[1]}" style="--h:${p[0]};--s:${p[1]}%" aria-label="${p[2]}${u?', used by another activity':''}"><i class="ph ph-check"></i></button>`}).join('')}</div>
+      <p class="note sw-n">A dot marks colors your other activities use.</p>
+      <details class="cust"${PAL.some(p=>p[0]===d.hue&&p[1]===d.sat)?'':' open'}><summary>Custom color<i class="ph ph-caret-down"></i></summary><label class="slider">Hue<input type="range" class="r-hue" min="0" max="360" data-f="hue"></label>
+      <label class="slider">Saturation<input type="range" class="r-sat" min="8" max="75" data-f="sat"></label></details></div>
     <div class="fld"><span>Times a day</span><div class="step"><button data-step="-1" aria-label="Less"><i class="ph ph-minus"></i></button><b class="num" id="tg"></b><button data-step="1" aria-label="More"><i class="ph ph-plus"></i></button></div></div>
     <div class="fld"><span>Repeat on</span><div class="days">${order().map(i=>`<button data-day="${i}">${DN[i][0]}</button>`).join('')}</div></div>
     <div class="fld"><span>Reminder times</span><div class="times" id="ed-times"></div>
@@ -1139,10 +1197,11 @@ function openEdit(id){
 function syncEd(){
   const ed=$('#ed'),d=draft;if(!ed)return;
   ed.style.cssText=hv(d);d.times.sort();d.why=d.why||'';
-  $('#pv-ico').className='ph ph-'+d.icon;$('#pv-name').textContent=d.name.trim()||'New activity';$('#tg').textContent=d.target;
+  $('#pv-ico').className='ph-duotone ph-'+d.icon;$('#pv-name').textContent=d.name.trim()||'New activity';$('#tg').textContent=d.target;
   $('#pv-sub').textContent=[d.target>1?d.target+' times a day':'',d.days.length?daysLabel(d.days):'No days',d.goal?d.goal+' day goal':''].filter(Boolean).join(', ');
   for(const f of['name','why','hue','sat']){const i=ed.querySelector(`[data-f=${f}]`),v=String(d[f]);if(i.value!==v)i.value=v}
   $$('[data-icon]',ed).forEach(b=>b.classList.toggle('sel',b.dataset.icon===d.icon));
+  $$('[data-pal]',ed).forEach(b=>{const on=b.dataset.pal===`${d.hue},${d.sat}`;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $$('[data-day]',ed).forEach(b=>b.classList.toggle('on',d.days.includes(+b.dataset.day)));
   $$('[data-dset]',ed).forEach(b=>b.classList.toggle('on',String(d[b.dataset.dset])===b.dataset.val));
   $('#ed-times').innerHTML=d.times.length?d.times.map((t,i)=>`<span class="tchip">${clockS(t)}<button data-rmtime="${i}" aria-label="Remove"><i class="ph ph-x"></i></button></span>`).join(''):'<span class="note" style="padding:0">No reminders</span>';
@@ -1170,10 +1229,76 @@ function renderThemes(){
 }
 function openCustomize(){openSheet(head('Customize Today')+`<div class="sheet-body"><p class="note" style="padding:0">Show, hide and order what appears on the dashboard. The focus card always stays on top.</p><div id="cust"></div><button class="btn primary wide" data-act="close">Done</button></div>`);renderCust()}
 function renderCust(){
-  $('#cust').innerHTML=(NZ()?`<div class="crow hab" style="${hv(P)}"><span class="ic"><i class="ph ph-mosque"></i></span><b>Salah</b>${tog('data-cpin','namaz',P.pin)}</div>`:'')+
-  (S.islamic?`<div class="crow hab" style="${hv(DH)}"><span class="ic"><i class="ph ph-hand-tap"></i></span><b>Dhikr</b>${tog('data-cpin','dhikr',D.pin)}</div>`:'')+
-  H.map((h,i)=>`<div class="crow hab" style="${hv(h)}"><span class="ic"><i class="ph ph-${h.icon}"></i></span><b>${esc(h.name)}</b><button class="mv" data-move="${i}" data-dir="-1" aria-label="Move up"${i?'':' disabled'}><i class="ph ph-caret-up"></i></button><button class="mv" data-move="${i}" data-dir="1" aria-label="Move down"${i<H.length-1?'':' disabled'}><i class="ph ph-caret-down"></i></button>${tog('data-cpin',h.id,h.pin)}</div>`).join('');
+  $('#cust').innerHTML=(NZ()?`<div class="crow hab" style="${hv(P)}"><span class="ic"><i class="ph-duotone ph-mosque"></i></span><b>Salah</b>${tog('data-cpin','namaz',P.pin)}</div>`:'')+
+  (S.islamic?`<div class="crow hab" style="${hv(DH)}"><span class="ic"><i class="ph-duotone ph-hand-tap"></i></span><b>Dhikr</b>${tog('data-cpin','dhikr',D.pin)}</div>`:'')+
+  H.map((h,i)=>`<div class="crow hab" style="${hv(h)}"><span class="ic"><i class="ph-duotone ph-${h.icon}"></i></span><b>${esc(h.name)}</b><button class="mv" data-move="${i}" data-dir="-1" aria-label="Move up"${i?'':' disabled'}><i class="ph ph-caret-up"></i></button><button class="mv" data-move="${i}" data-dir="1" aria-label="Move down"${i<H.length-1?'':' disabled'}><i class="ph ph-caret-down"></i></button>${tog('data-cpin',h.id,h.pin)}</div>`).join('');
 }
+
+/* ---------- first run ---------- */
+let wpick=new Set();
+function openWelcome(){
+  wpick=new Set();const el=$('#welcome');
+  el.innerHTML=`<div class="logo stg">${mark()}</div><h1 class="title stg">Welcome to Stride Up</h1><p class="lead stg">Small steps, every day. Pick a few things to start with, or add your own later.</p>
+  <div class="fld stg"><span>Start with</span><div class="chips wrap">${TPL.map((t,i)=>`<button class="chip hab" style="--h:${t[4]};--s:${t[5]}%" data-wt="${i}" aria-pressed="false"><i class="ph-duotone ph-${t[1]}"></i>${t[0]}</button>`).join('')}</div></div>
+  <div class="card stg"><div class="row"><div><b>Islamic features</b><small>Salah times and tracking, dhikr counter</small></div><button class="tog${S.islamic?' on':''}" data-act="wisl" role="switch" aria-checked="${S.islamic}" aria-label="Islamic features"></button></div></div>
+  <button class="btn primary wide stg" data-act="wstart">Get started</button><button class="btn ghost wide stg" data-act="restore"><i class="ph ph-upload-simple"></i>Restore a backup</button>
+  <p class="note stg" style="text-align:center;padding:14px 0 0">Everything stays on this device. No account.</p>`;
+  el.scrollTop=0;el.classList.add('open');intro(el);
+}
+function finishWelcome(){
+  [...wpick].sort((a,b)=>a-b).forEach(i=>{const t=TPL[i];H.push({id:uid(),name:t[0],icon:t[1],target:t[2],times:t[3]?[...t[3]]:SPREAD(t[2]),...hs(freshColor([t[4],t[5]])),why:'',days:[0,1,2,3,4,5,6],alert:'notify',goal:0,pin:true,created:key(today()),log:{},at:{}})});
+  endWelcome();
+}
+function endWelcome(){S.welcomed=true;save();$('#welcome').classList.remove('open');applySettings();setTab('today');nativePerms()}
+
+/* ---------- backup and restore ---------- */
+const PREV=KEY+'.before-restore';
+const DKEY=/^\d{4}-\d\d-\d\d$/,TKEY=/^\d\d:\d\d$/,IDKEY=/^[\w-]{1,40}$/;
+const stateNow=()=>({habits:H,namaz:P,dhikr:D,settings:S});
+async function backup(){
+  const name=`stride-up-backup-${key(today())}.json`,data=JSON.stringify({app:'stride-up',version:1,exported:new Date().toISOString(),data:stateNow()});
+  try{
+    if(NATIVE){const r=await ES.saveFile({name,data});if(!r.saved)return}
+    else{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4)}
+    S.lastBackup=key(today());save();refresh();toast('Backup saved');
+  }catch(e){toast('Could not save the backup')}
+}
+// a backup is a file from outside, so rebuild every field instead of trusting it. Throws when it is not a Stride Up backup
+function readBackup(text){
+  const j=JSON.parse(text),d=j&&j.data||j;if(!d||!Array.isArray(d.habits))throw new Error('not a backup');
+  const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},num=(v,a,b,f)=>typeof v==='number'&&isFinite(v)?Math.min(b,Math.max(a,v)):f,str=(v,n=300)=>typeof v==='string'?v.slice(0,n):'',one=(v,l,f)=>l.includes(v)?v:f,bool=(v,f)=>typeof v==='boolean'?v:f,date=(v,f)=>typeof v==='string'&&DKEY.test(v)?v:f;
+  const map=(o,re,fn)=>Object.fromEntries(Object.entries(obj(o)).filter(([k])=>re.test(k)).map(([k,v])=>[k,fn(v)]).filter(([,v])=>v!=null));
+  const now=key(today()),seen=new Set(),ident=v=>{const i=typeof v==='string'&&IDKEY.test(v)&&!seen.has(v)?v:uid();seen.add(i);return i};
+  const habits=d.habits.map(obj).map(h=>{const log=map(h.log,DKEY,v=>num(v,0,999,null)),days=[...new Set(Array.isArray(h.days)?h.days.filter(x=>Number.isInteger(x)&&x>=0&&x<7):[])];
+    return{id:ident(h.id),name:str(h.name)||'Activity',icon:/^[a-z-]{1,40}$/.test(h.icon)?h.icon:'sparkle',hue:num(h.hue,0,360,28),sat:num(h.sat,0,100,60),target:Math.round(num(h.target,1,99,1)),days:days.length?days:[0,1,2,3,4,5,6],times:Array.isArray(h.times)?h.times.filter(t=>typeof t==='string'&&TKEY.test(t)):[],alert:one(h.alert,['notify','alarm'],'notify'),goal:num(h.goal,0,3650,0),pin:bool(h.pin,true),why:str(h.why,1000),created:date(h.created,Object.keys(log).sort()[0]||now),log,at:map(h.at,DKEY,v=>typeof v==='string'&&TKEY.test(v)?v:null)}});
+  const n=obj(d.namaz),nb0=newNamaz(),coord=(v,m,f)=>v===null?null:num(v,-m,m,f);
+  const namaz={...nb0,enabled:bool(n.enabled,true),pin:bool(n.pin,true),city:str(n.city,80)||nb0.city,lat:coord(n.lat,90,nb0.lat),lng:coord(n.lng,180,nb0.lng),method:one(n.method,Object.keys(METHODS),nb0.method),asr:one(n.asr,['hanafi','shafi'],nb0.asr),tahajjud:bool(n.tahajjud,false),remind:bool(n.remind,true),alert:one(n.alert,['notify','alarm'],'notify'),offset:num(n.offset,0,60,0),hue:num(n.hue,0,360,nb0.hue),sat:num(n.sat,0,100,nb0.sat),created:date(n.created,now),log:map(n.log,DKEY,v=>map(v,/^(fajr|dhuhr|asr|maghrib|isha|tahajjud)$/,b=>Number.isInteger(b)?b&7:null))};
+  let dhikr=newDhikr();const k=obj(d.dhikr);
+  if(Array.isArray(k.items)){const items=k.items.map(obj).map(x=>({id:ident(x.id),ar:str(x.ar,2000),tr:str(x.tr),en:str(x.en),target:Math.round(num(x.target,0,1e5,0))})),has=i=>items.some(x=>x.id===i)?i:null;dhikr={pin:bool(k.pin,true),created:date(k.created,now),sel:has(k.sel),focus:has(k.focus),items,log:map(k.log,DKEY,v=>map(v,IDKEY,c=>num(c,0,1e7,null)))}}
+  const s0=obj(d.settings),settings={...DEF_S};
+  for(const f of Object.keys(DEF_S))if(typeof DEF_S[f]==='boolean')settings[f]=bool(s0[f],DEF_S[f]);
+  settings.palette=one(s0.palette,THEMES.map(t=>t.id),DEF_S.palette);settings.theme=one(s0.theme,['dark','light','auto'],'dark');settings.anim=one(s0.anim,['full','lite','off'],'full');settings.weekStart=one(s0.weekStart,[0,1],1);settings.dhikrGoal=num(s0.dhikrGoal,1,1e6,1000);settings.autoSec=one(s0.autoSec,[1,2,3,5],2);
+  settings.statSel=Array.isArray(s0.statSel)?s0.statSel.filter(x=>typeof x==='string'&&IDKEY.test(x)):[];
+  const f=obj(s0.focus),okId=f.id==='namaz'||f.id==='dhikr'||habits.some(h=>h.id===f.id);
+  settings.focus=okId&&date(f.start)&&['days','months','open'].includes(f.mode)?{id:f.id,mode:f.mode,n:Math.round(num(f.n,0,3650,21)),start:f.start}:null;
+  if(date(s0.lastBackup))settings.lastBackup=s0.lastBackup;
+  return{when:date(str(j.exported,10)),data:{habits,namaz,dhikr,settings}};
+}
+let rdata=null;
+function openRestore(text){
+  let r;try{r=readBackup(text)}catch(e){return toast('That is not a Stride Up backup')}
+  rdata=r.data;const h=rdata.habits,checks=h.reduce((a,x)=>a+total(x),0),mine=H.length||Object.keys(P.log).length||Object.keys(D.log).length;
+  openSheet(head('Restore backup')+`<div class="sheet-body"><p class="note" style="padding:0">${r.when?`Saved on <b>${fmt(parse(r.when),{day:'numeric',month:'long',year:'numeric'})}</b>. `:''}It has ${h.length} ${h.length===1?'activity':'activities'}, ${nf(checks)} completed ${checks===1?'day':'days'} and ${nf(Object.keys(rdata.namaz.log).length)} days of salah.</p>${mine?'<p class="note" style="padding:0">It replaces what is on this device now. You can undo this in Settings.</p>':''}<div class="actions"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn primary" data-act="rgo">Restore</button></div></div>`);
+}
+function swapState(d){const keep={exactAsked:S.exactAsked};S={...DEF_S};apply(d);if(!P)P=newNamaz();if(!D)D=newDhikr();Object.assign(S,keep);cur=null;gmem={};hmPage={};sel=today();closeSheet();closeDetail();renderNav();endWelcome()}
+function doRestore(){
+  const d=rdata;rdata=null;if(!d)return;
+  if(S.welcomed!==false)try{localStorage.setItem(PREV,JSON.stringify(stateNow()))}catch(e){return toast('Not enough space to restore safely')}
+  swapState(d);toast('Backup restored');
+}
+function undoRestore(){try{const d=JSON.parse(localStorage.getItem(PREV));if(!d)return;swapState(d);localStorage.removeItem(PREV);refresh();toast('Back to how it was')}catch(e){toast('Could not undo')}}
+const hasPrev=()=>{try{return!!localStorage.getItem(PREV)}catch(e){return false}};
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>2e7)return toast('That is not a Stride Up backup');f.text().then(openRestore,()=>toast('Could not read that file'))});
 
 /* ---------- celebration (GSAP timeline) ---------- */
 function celebrate(o){
@@ -1209,7 +1334,7 @@ function pinHTML(){
 }
 function showNotif(title,body,act,alarm,target){
   const n=$('#notif');nAct=act;nTarget=target;
-  n.innerHTML=`<div class="n-head"><span class="n-app"><i class="ph-fill ph-flame"></i>Stride Up</span><span>now</span>${alarm?'<span style="color:var(--yellow)"><i class="ph ph-alarm"></i> Alarm</span>':''}${S.islamic&&S.dhikrBar?`<span class="n-sb"><i class="ph ph-hand-tap"></i>${dBadge()}</span>`:''}</div><div class="n-main" data-act="nopen"><b>${esc(title)}</b><p>${esc(body)}</p></div>${act?'<div class="n-acts"><button data-nact="done">Mark done</button><button data-nact="dismiss">Dismiss</button></div>':''}${S.pinned?pinHTML():''}`;
+  n.innerHTML=`<div class="n-head"><span class="n-app">${mark()}Stride Up</span><span>now</span>${alarm?'<span style="color:var(--yellow)"><i class="ph-duotone ph-alarm"></i> Alarm</span>':''}${S.islamic&&S.dhikrBar?`<span class="n-sb"><i class="ph-duotone ph-hand-tap"></i>${dBadge()}</span>`:''}</div><div class="n-main" data-act="nopen"><b>${esc(title)}</b><p>${esc(body)}</p></div>${act?'<div class="n-acts"><button data-nact="done">Mark done</button><button data-nact="dismiss">Dismiss</button></div>':''}${S.pinned?pinHTML():''}`;
   n.classList.toggle('alarm',!!alarm);n.classList.add('on');clearTimeout(showNotif.t);
   if(alarm){chime();try{navigator.vibrate?.([300,150,300,150,300])}catch(e){}}else showNotif.t=setTimeout(hideNotif,6000);
   if(!alarm&&'Notification'in window&&Notification.permission==='granted')try{new Notification(title,{body,tag:title})}catch(e){}
@@ -1231,6 +1356,7 @@ function applySettings(){const r=document.documentElement,th=S.theme==='auto'?(m
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-act]');if(!b||b.disabled)return;const ds=b.dataset;
+  if(ds.wt){const i=+ds.wt;wpick.has(i)?wpick.delete(i):wpick.add(i);b.classList.toggle('on',wpick.has(i));b.setAttribute('aria-pressed',wpick.has(i));return}
   if(ds.nact){hideNotif();if(ds.nact==='done'&&nAct)nAct();return}
   if(ds.tab)return setTab(ds.tab);
   if(ds.gotab){isub=ds.sub||isub;return setTab(ds.gotab)}
@@ -1263,7 +1389,7 @@ document.addEventListener('click',e=>{
     if(ds.day){const n=+ds.day;draft.days=draft.days.includes(n)?draft.days.filter(x=>x!==n):[...draft.days,n]}
     if(ds.step)draft.target=Math.min(20,Math.max(1,draft.target+ +ds.step));
     if(ds.pal)[draft.hue,draft.sat]=ds.pal.split(',').map(Number);
-    if(ds.tpl){const t=TPL[ds.tpl];Object.assign(draft,{name:t[0],icon:t[1],target:t[2],times:t[3]?[...t[3]]:SPREAD(t[2]),hue:t[4],sat:t[5]})}
+    if(ds.tpl){const t=TPL[ds.tpl];Object.assign(draft,{name:t[0],icon:t[1],target:t[2],times:t[3]?[...t[3]]:SPREAD(t[2]),...hs(freshColor([t[4],t[5]]))})}
     if(ds.rmtime)draft.times.splice(+ds.rmtime,1);
     if(ds.dset)draft[ds.dset]=ds.dset==='goal'?+ds.val:ds.val;
     if(ds.dtog){draft[ds.dtog]=!draft[ds.dtog];b.classList.toggle('on',draft[ds.dtog])}
@@ -1294,6 +1420,12 @@ document.addEventListener('click',e=>{
     case'customize':return openCustomize();
     case'themes':return openThemes();
     case'location':return openLocation();
+    case'wisl':S.islamic=!S.islamic;b.classList.toggle('on',S.islamic);b.setAttribute('aria-checked',S.islamic);return;
+    case'wstart':return finishWelcome();
+    case'backup':return backup();
+    case'restore':return $('#file').click();
+    case'rgo':return doRestore();
+    case'rundo':return undoRestore();
     case'celclose':return closeCelebrate();
     case'exact':return LN.changeExactNotificationSetting().catch(()=>{}).then(()=>{nSig='';syncNative()});
     case'nopen':return goTo(nTarget);
@@ -1310,11 +1442,11 @@ document.addEventListener('click',e=>{
     case'dsave':return saveDhikr();
     case'ddel':if(confirm('Delete this dhikr? Its counts stay in your daily totals.')){D.items=D.items.filter(x=>x.id!==ddraft.id);if(D.focus===ddraft.id)D.focus=null;save();closeSheet();if($('#counter').classList.contains('open'))closeCounter();refresh();toast('Deleted')}return;
     case'geo':if(!navigator.geolocation)return toast('Location not available here');toast('Finding your location');
-      return navigator.geolocation.getCurrentPosition(p=>setLoc('My location',+p.coords.latitude.toFixed(4),+p.coords.longitude.toFixed(4)),()=>toast('Location blocked. Pick a city.'),{timeout:10000});
+      return navigator.geolocation.getCurrentPosition(p=>setLoc('My location',+p.coords.latitude.toFixed(4),+p.coords.longitude.toFixed(4)),e=>toast(e.code===1?'Location is not allowed. Pick a city.':'Could not find you. Pick a city.'),{timeout:20000,maximumAge:864e5});
     case'coords':{const la=parseFloat($('#lat').value),lo=parseFloat($('#lng').value);if(!(Math.abs(la)<=90&&Math.abs(lo)<=180))return toast('Enter valid coordinates');return setLoc(`${la.toFixed(2)}, ${lo.toFixed(2)}`,la,lo)}
     case'delete':if(confirm(`Delete "${draft.name}" and all its history?`)){const id=draft.id;H=H.filter(x=>x.id!==id);if(S.focus?.id===id)S.focus=null;save();closeSheet();closeDetail();refresh();toast('Deleted')}return;
     case'testnotif':case'testalarm':{const alarm=ds.act==='testalarm',np=NZ()&&nextPrayer();if(np)return remindPrayer(np.p,alarm);const h=H.find(x=>!isDone(x,key(today())))||H[0];return h?remindHabit(h,alarm):toast('Add an activity first')}
-    case'reset':if(confirm('Erase all activities, salah, dhikr and settings from this device? This cannot be undone.')){H=[];P=newNamaz();D=newDhikr();S={...DEF_S};sel=today();save();applySettings();closeSheet();setTab('today');toast('All data erased')}return;
+    case'reset':if(confirm('Erase all activities, salah, dhikr and settings from this device? This cannot be undone.')){H=[];P=newNamaz();D=newDhikr();S={...DEF_S,welcomed:false,exactAsked:S.exactAsked};sel=today();try{localStorage.removeItem(PREV);localStorage.removeItem(KEY+'.broken')}catch(e){}save();applySettings();closeSheet();setTab('today');openWelcome();toast('All data erased')}return;
   }
 });
 document.addEventListener('input',e=>{
@@ -1353,6 +1485,7 @@ function nativeVol(){if(NATIVE)ES.setVolumeKeys({on:S.volKeys&&$('#counter').cla
 window.emberVol=n=>{if($('#counter').classList.contains('open'))dCount(n)};
 function takeTarget(){if(NATIVE)ES.takeTarget().then(r=>r.target&&goTo(r.target)).catch(()=>{})}
 function emberBack(){
+  if($('#welcome').classList.contains('open')&&!$('#sheet').classList.contains('open'))return APP.exitApp();
   if($('#celebrate').classList.contains('open'))return closeCelebrate();
   if($('#sheet').classList.contains('open'))return closeSheet();
   if($('#counter').classList.contains('open'))return closeCounter();
@@ -1360,36 +1493,63 @@ function emberBack(){
   if(tab!=='today')return setTab('today');
   APP.exitApp();
 }
-// ongoing notification (focus or dashboard; status-bar icon = dhikr count) + reminders for the next 48h.
+// every reminder from `now` on. Scheduled a month ahead so they keep coming when the app is not opened.
+// Android allows an app about 500 alarms, so the list stops at MAXN and the furthest days drop off first.
+const AHEAD=30,MAXN=400;
+function reminders(now=new Date()){
+  if(!S.notify)return[];
+  const list=[],d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  for(let i=0;i<AHEAD;i++){const d=addDays(d0,i),k=key(d),at=m=>{const a=new Date(d);a.setMinutes(m);return a};
+    H.forEach(h=>{if(sched(h,d)&&!isDone(h,k))h.times.forEach(t=>list.push({key:`${h.id}|${k}|${t}`,title:h.name,body:h.why?`Remember why: ${h.why}`:i<2?'Time for it. Keep your streak alive.':'Time for it. Today is a good day to pick it up.',at:at(toMin(t)),ch:h.alert,target:h.id}))});
+    const t=NZ()&&P.remind&&timesFor(d);if(t)[...PR,...(P.tahajjud?['tahajjud']:[])].forEach(p=>{if(isFinite(t[p])&&!(nb(k,p)&1))list.push({key:`salah|${k}|${p}`,title:`${PN[p]} time`,body:`It is time for ${PN[p]}.`,at:at(Math.round((t[p]+P.offset/60)*60)),ch:P.alert,target:'salah'})})}
+  const out=list.filter(n=>n.at>now).sort((a,b)=>a.at-b.at).slice(0,MAXN);
+  if(out.length){const l=out.at(-1).at;out.push({key:'last',title:'Your reminders are about to stop',body:'Open Stride Up once to keep them coming.',at:new Date(+l+6e4),ch:'notify',target:'today'})}
+  // ids follow what the reminder is for, so one change never touches the others. 7001 is the pinned notification
+  const used=new Set();
+  return out.map(n=>{let id=2166136261;for(const c of n.key)id=Math.imul(id^c.charCodeAt(0),16777619);id=(id>>>0)%2e9+1e4;while(used.has(id))id++;used.add(id);
+    return{id,title:n.title,body:n.body,channelId:n.ch==='alarm'?'alarm':'remind',schedule:{at:n.at,allowWhileIdle:true},extra:{target:n.target}}});
+}
+// only what changed goes to the phone. nMap: id -> what was last scheduled under it
+let nMap={},nChain=Promise.resolve();
+async function pushReminders(ns){
+  const ex=await LN.checkExactNotificationSetting().then(r=>r.exact_alarm==='granted').catch(()=>false);
+  // exact only when already allowed: asking inside schedule() would reopen the system screen on every change
+  ns.forEach(n=>n.isExactNotification=ex);
+  const have=new Set((await LN.getPending()).notifications.map(n=>+n.id)),want=new Map(ns.map(n=>[n.id,JSON.stringify(n)]));
+  const drop=[...have].filter(id=>!want.has(id)),add=ns.filter(n=>!have.has(n.id)||nMap[n.id]!==want.get(n.id));
+  if(drop.length)await LN.cancel({notifications:drop.map(id=>({id}))}).catch(()=>{});
+  nMap={};
+  if(add.length)await LN.schedule({notifications:add});
+  nMap=Object.fromEntries(want);
+}
+// ongoing notification (focus or dashboard; status-bar icon = dhikr count) + the reminders above.
 // Rebuilt after every change, so anything already done never rings.
 function syncNative(){
   if(!NATIVE)return;clearTimeout(nTimer);nTimer=setTimeout(()=>{
-    const f=focusInfo(),k=key(today()),dk=S.islamic&&S.dhikrBar,it=dashItems(today());
+    const f=focusInfo(),dk=S.islamic&&S.dhikrBar,it=dashItems(today());
     const head=f&&!f.over?{title:`${f.it.name}, day ${f.day}${f.len?` of ${f.len}`:''}`,text:`${fStreak(f.id)} day streak, ${f.todayDone?'done today':'not done yet today'}`,target:fTarget()}:{title:`${it.filter(i=>i.done).length} of ${it.length} done today`,text:'',target:'today'};
     if(dk)head.text=[head.text,dLine()].filter(Boolean).join('. ');
     ES.update({show:S.pinned||dk,...head,badge:dk?dBadge():''}).catch(()=>{});
-    const now=new Date(),list=[];
-    if(S.notify)for(let i=0;i<2;i++){const d=addDays(today(),i),dk2=key(d),at=m=>{const a=new Date(d);a.setMinutes(m);return a};
-      H.forEach(h=>{if(sched(h,d)&&!isDone(h,dk2))h.times.forEach(t=>list.push({title:h.name,body:h.why?`Remember why: ${h.why}`:'Time for it. Keep your streak alive.',at:at(toMin(t)),ch:h.alert,target:h.id}))});
-      const t=NZ()&&P.remind&&timesFor(d);if(t)[...PR,...(P.tahajjud?['tahajjud']:[])].forEach(p=>{if(!(nb(dk2,p)&1))list.push({title:`${PN[p]} time`,body:`It is time for ${PN[p]}.`,at:at(Math.round((t[p]+P.offset/60)*60)),ch:P.alert,target:'salah'})})}
-    const ns=list.filter(n=>n.at>now).sort((a,b)=>a.at-b.at).slice(0,60).map((n,i)=>({id:i+1,title:n.title,body:n.body,channelId:n.ch==='alarm'?'alarm':'remind',schedule:{at:n.at,allowWhileIdle:true},extra:{target:n.target}}));
-    const sig=JSON.stringify(ns);if(sig===nSig)return;nSig=sig;
-    // exact only when already allowed: asking inside schedule() would reopen the system screen on every change
-    LN.checkExactNotificationSetting().then(r=>r.exact_alarm==='granted').catch(()=>false).then(ex=>{ns.forEach(n=>n.isExactNotification=ex);
-      return LN.getPending().then(p=>p.notifications.length&&LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))})).catch(()=>{}).then(()=>ns.length&&LN.schedule({notifications:ns}))}).catch(()=>{});
+    const ns=reminders(),sig=JSON.stringify(ns);if(sig===nSig)return;nSig=sig;
+    nChain=nChain.then(()=>pushReminders(ns)).catch(()=>{nSig='';nMap={}});
   },400);
 }
-async function nativeInit(){
+// asked once the welcome screen is done, not on top of it
+async function nativePerms(){
   if(!NATIVE)return;
   await LN.requestPermissions().catch(()=>{});
   // one-time ask for exact alarms (prayer times, alarm reminders); later via Settings > Exact reminder times
   if(!S.exactAsked){S.exactAsked=true;save();const r=await LN.checkExactNotificationSetting().catch(()=>({}));if(r.exact_alarm&&r.exact_alarm!=='granted')await LN.changeExactNotificationSetting().catch(()=>{})}
+  nSig='';syncNative();
+}
+async function nativeInit(){
+  if(!NATIVE)return;
   await LN.createChannel({id:'remind',name:'Reminders',importance:4,vibration:true}).catch(()=>{});
   await LN.createChannel({id:'alarm',name:'Alarms',importance:5,vibration:true}).catch(()=>{});
   LN.addListener('localNotificationActionPerformed',a=>goTo(a.notification?.extra?.target));
   APP.addListener('backButton',emberBack);
   APP.addListener('resume',()=>{tick();takeTarget();nSig='';syncNative()});
-  takeTarget();nSig='';syncNative();
+  takeTarget();nSig='';syncNative();if(S.welcomed!==false)nativePerms();
 }
 
 function selfTest(){
@@ -1414,14 +1574,17 @@ function selfTest(){
   A(mk.dhuhr>12&&mk.dhuhr<12.35,'makkah dhuhr ~12:10');A(Math.abs(mk.isha-mk.maghrib-1.5)<1e-9,'umm al-qura isha +90m');
   const mb=prayerTimes(new Date(2026,5,21),19.076,72.8777,5.5);A(mb.sunrise>5.85&&mb.sunrise<6.2,'mumbai sunrise ~06:02');A(mb.dhuhr>12.5&&mb.dhuhr<12.85,'mumbai dhuhr ~12:40');
   const ld=prayerTimes(new Date(2026,11,21),51.5074,-.1278,0,'MWL','shafi');A(ld.sunrise>7.9&&ld.sunrise<8.25,'london sunrise ~08:04');
+  A(PAL.every((p,i)=>PAL.every((q,j)=>i===j||palDist(p,q)>=16)),'presets are distinct');A(freshColor([10,75],[[12,70]])[0]!==10&&freshColor([10,75],[])[0]===10,'new streak avoids used colors');
+  const back=readBackup(JSON.stringify({data:JSON.parse(JSON.stringify(stateNow()))})).data;A(JSON.stringify(back.habits)===JSON.stringify(readBackup(JSON.stringify(back)).data.habits),'backup round trip');
   return fails.length?fails:'all passed';
 }
 
-if(!load()){seed();if(matchMedia('(prefers-reduced-motion: reduce)').matches)S.anim='lite';save()}
+// new installs start empty with the welcome screen; anyone with saved data goes straight in
+if(!load()){S.welcomed=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)S.anim='lite'}
 if(!P)P=newNamaz();
 if(!D)D=newDhikr();
 sel=today();
-applySettings();setTab('today');tick.day=key(today());setInterval(tick,15000);nativeInit();
+applySettings();setTab('today');tick.day=key(today());setInterval(tick,15000);nativeInit();if(S.welcomed===false)openWelcome();
 </script>
 </body>
 </html>

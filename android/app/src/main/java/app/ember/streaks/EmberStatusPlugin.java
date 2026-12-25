@@ -3,6 +3,8 @@ package app.ember.streaks;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -10,7 +12,9 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Build;
+import androidx.activity.result.ActivityResult;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.graphics.drawable.IconCompat;
@@ -18,7 +22,11 @@ import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 
 /** Ongoing status notification. Its status-bar icon is today's dhikr count, drawn as text like a battery percent. */
@@ -41,6 +49,41 @@ public class EmberStatusPlugin extends Plugin {
         JSObject r = new JSObject();
         r.put("target", target);
         target = null;
+        call.resolve(r);
+    }
+
+    /** Lets the person choose where a backup goes (phone, Drive, ...), so no storage permission is needed. */
+    @PluginMethod
+    public void saveFile(PluginCall call) {
+        Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("application/json")
+            .putExtra(Intent.EXTRA_TITLE, call.getString("name", "stride-up-backup.json"));
+        try {
+            startActivityForResult(call, i, "fileChosen");
+        } catch (ActivityNotFoundException e) {
+            call.reject("No app can save files", e);
+        }
+    }
+
+    @ActivityCallback
+    private void fileChosen(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        Uri uri = result.getData() == null ? null : result.getData().getData();
+        JSObject r = new JSObject();
+        if (result.getResultCode() != Activity.RESULT_OK || uri == null) {
+            r.put("saved", false);
+            call.resolve(r);
+            return;
+        }
+        try (OutputStream out = getContext().getContentResolver().openOutputStream(uri, "wt")) {
+            if (out == null) throw new IOException("Could not open the file");
+            out.write(call.getString("data", "").getBytes(StandardCharsets.UTF_8));
+        } catch (IOException | SecurityException e) {
+            call.reject("Could not write the backup", e);
+            return;
+        }
+        r.put("saved", true);
         call.resolve(r);
     }
 
@@ -71,7 +114,7 @@ public class EmberStatusPlugin extends Plugin {
             b.setSmallIcon(IconCompat.createWithBitmap(badgeIcon(badge)));
             b.addAction(0, "Dhikr", open(ctx, "dhikr", 2));
         } else {
-            b.setSmallIcon(android.R.drawable.ic_popup_reminder);
+            b.setSmallIcon(R.drawable.ic_stat_stride);
         }
         try {
             nm.notify(ID, b.build());
