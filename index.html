@@ -3120,7 +3120,7 @@ function selfTest(){
   A(Math.abs(kaabaKm(51.5074,-.1278)-4790)<40,'London is about 4,790 km from the Kaaba');
   {const p=spring(85,6.5);p.t=90;let top=0,n=0;while(qbStep(p,1/60)&&n++<600)top=Math.max(top,p.x);A(top>95&&p.x===90&&n<400,'needle overshoots, then settles on the bearing');qbStep(p,-.01)}
   A(turn(10,350)===20&&turn(350,10)===-20,'turn takes the short way');
-  A(FLAMES.every(f=>f.body.length===EMBER.length&&!/NaN/.test(flPath(flLive(f.body,flSeed(),9)))),'flames can melt into each other');const sh=Array.from({length:30},()=>nextShow());A(new Set(sh).size===3&&sh.every((x,i)=>!i||x!==sh[i-1]),'all three streak shows play, never the same twice in a row');
+  A(FLAMES.every(f=>f.body.length===EMBER.length&&!/NaN/.test(flPath(flLive(f.body,flSeed(),9))+flPath(f.mid.map(()=>[120,214,0])))),'flames can melt into each other');const sh=Array.from({length:30},()=>nextShow());A(new Set(sh).size===3&&sh.every((x,i)=>!i||x!==sh[i-1]),'all three streak shows play, never the same twice in a row');
   A(PAL.every((p,i)=>PAL.every((q,j)=>i===j||palDist(p,q)>=16)),'presets are distinct');A(freshColor([10,75],[[12,70]])[0]!==10&&freshColor([10,75],[])[0]===10,'new streak avoids used colors');
   {const q={...newQuran(),goal:10},m=(s,a,k='2026-01-01')=>qMark(s,a,q,k);
     A(SURAHS.length===114&&SURAHS.reduce((a,x)=>a+x.n,0)===QALL,'114 surahs, 6,236 ayahs');

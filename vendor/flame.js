@@ -18,7 +18,7 @@ const flMix=(a,b,k)=>a.map((p,i)=>p.map((v,j)=>v+(b[i][j]-v)*k));
 function flPath(p){
   const n=p.length,L=p.map((a,i)=>{const b=p[(i+1)%n];return Math.hypot(b[0]-a[0],b[1]-a[1])||1}),f=v=>v.toFixed(1);let s='';
   for(let i=0;i<n;i++){
-    const a=p[i],b=p[(i+1)%n],c=p[(i+n-1)%n],lb=L[i],lc=L[(i+n-1)%n],q=Math.min(a[2],lb*a[2]/(a[2]+b[2]),lc*a[2]/(a[2]+c[2]));
+    const a=p[i],b=p[(i+1)%n],c=p[(i+n-1)%n],lb=L[i],lc=L[(i+n-1)%n],q=Math.min(a[2],lb*a[2]/(a[2]+b[2]||1),lc*a[2]/(a[2]+c[2]||1));
     const ux=(c[0]-a[0])/lc,uy=(c[1]-a[1])/lc,vx=(b[0]-a[0])/lb,vy=(b[1]-a[1])/lb,w=Math.acos(Math.max(-1,Math.min(1,ux*vx+uy*vy)));
     const h=q-(w>3.1?q*2/3:Math.min(q,4/3*Math.tan((Math.PI-w)/4)*q*Math.tan(w/2)));
     s+=`${i?'L':'M'}${f(a[0]+ux*q)} ${f(a[1]+uy*q)}C${f(a[0]+ux*h)} ${f(a[1]+uy*h)} ${f(a[0]+vx*h)} ${f(a[1]+vy*h)} ${f(a[0]+vx*q)} ${f(a[1]+vy*q)}`}
