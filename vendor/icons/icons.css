@@ -1,0 +1,47 @@
+/* Icons. The pack files (built by tools/build-icons.mjs) set --i-<pack> on every .ph-<name>; the rules here pick one.
+   Roles: .ph = small controls, .ph-fill = something that is on, .ph-duotone = activities and features, .set = settings rows.
+   html[data-icons] is the pick from Settings. The colored packs draw every icon, small controls too. "mix" is stickers on every page and flat color in the settings rows. */
+i[class*="ph-"]{--p:var(--i-outline-thick);--none:linear-gradient(transparent,transparent);display:inline-block;flex:none;width:1em;height:1em;line-height:1;background:currentColor;-webkit-mask:var(--p,var(--none)) center/contain no-repeat;mask:var(--p,var(--none)) center/contain no-repeat}
+i.ph-fill{--p:var(--i-solid)}
+[data-icons=solid] i[class*="ph-"]{--p:var(--i-solid)}
+[data-icons=outline-thick] i[class*="ph-"]{--p:var(--i-outline-thick)}
+[data-icons$=regular] i[class*="ph-"]{--p:var(--i-outline-regular)}
+/* packs with their own colors: drawn as a picture, a little larger because the art has a backing */
+[data-icons=mix] i[class*="ph-"],[data-icons=flat] i[class*="ph-"],[data-icons^=sticker] i[class*="ph-"]{width:1.2em;height:1.2em;margin:-.1em;background:var(--p,var(--none)) center/contain no-repeat;-webkit-mask:none;mask:none}
+[data-icons=mix] i[class*="ph-"],[data-icons=sticker-thick] i[class*="ph-"]{--p:var(--i-sticker-thick)}
+[data-icons=sticker-regular] i[class*="ph-"]{--p:var(--i-sticker-regular)}
+[data-icons=flat] i[class*="ph-"],[data-icons=mix] i.ph-duotone.set{--p:var(--i-flat)}
+/* flat yellow art would vanish on the yellow tab, so the chosen tab is drawn solid */
+[data-icons=flat] .nav .on i[class*="ph-"]{--p:var(--i-solid);width:1em;height:1em;margin:0;background:currentColor;-webkit-mask:var(--p) center/contain no-repeat;mask:var(--p) center/contain no-repeat}
+/* samples in the picker always show their own pack */
+.pk i.pk-solid.ph-duotone{--p:var(--i-solid)}.pk i.pk-outline-thick.ph-duotone{--p:var(--i-outline-thick)}.pk i.pk-outline-regular.ph-duotone{--p:var(--i-outline-regular)}
+.pk i.pk-flat.ph-duotone{--p:var(--i-flat)}.pk i.pk-sticker-thick.ph-duotone{--p:var(--i-sticker-thick)}.pk i.pk-sticker-regular.ph-duotone{--p:var(--i-sticker-regular)}
+.pk i.pk-solid.ph-duotone,.pk i[class*="pk-outline"].ph-duotone{width:1em;height:1em;margin:0;background:currentColor;-webkit-mask:var(--p,var(--none)) center/contain no-repeat;mask:var(--p,var(--none)) center/contain no-repeat}
+.pk i.pk-flat.ph-duotone,.pk i[class*="pk-sticker"].ph-duotone{width:1.2em;height:1.2em;margin:-.1em;background:var(--p,var(--none)) center/contain no-repeat;-webkit-mask:none;mask:none}
+
+/* Motion: every icon moves the way the thing does. The move is the first third, the rest is a pause, so the same keyframes also loop calmly. */
+i[class*="ph-"]{--an:i-pop}
+.ph-bell,.ph-alarm,.ph-phone-call,.ph-trophy,.ph-clock,.ph-clock-countdown{--an:i-ring}
+.ph-heart,.ph-heartbeat,.ph-hands-praying,.ph-brain{--an:i-beat}
+.ph-flame,.ph-sun-horizon,.ph-sparkle,.ph-coffee{--an:i-flicker}
+.ph-barbell,.ph-drop,.ph-orange,.ph-carrot,.ph-dog,.ph-piggy-bank,.ph-tooth,.ph-map-pin,.ph-house{--an:i-hop}
+.ph-leaf,.ph-plant,.ph-flower-lotus,.ph-guitar,.ph-music-notes,.ph-wine,.ph-broom,.ph-paint-brush,.ph-pen-nib{--an:i-sway}
+.ph-gear,.ph-target,.ph-crosshair,.ph-prohibit,.ph-squares-four,.ph-arrow-counter-clockwise{--an:i-spin}
+.ph-person-simple-run,.ph-person-simple-walk,.ph-person-simple-swim,.ph-bicycle,.ph-sneaker-move,.ph-cigarette-slash,.ph-device-mobile-slash,.ph-sliders-horizontal{--an:i-dash}
+.ph-hand-tap,.ph-check,.ph-check-circle{--an:i-tap}
+.ph-book-open,.ph-book-bookmark,.ph-graduation-cap,.ph-calendar-dots,.ph-calendar-blank,.ph-translate,.ph-code,.ph-quotes{--an:i-flip}
+.ph-chart-bar,.ph-plant,.ph-mosque{--an:i-grow}
+.intro i.ph-duotone{animation:var(--an) 2.2s ease-out calc(var(--i,0)*45ms + 180ms)}
+.nav .on i,.pop i,.icons .sel i,.chip.on i,.fopt.on i{animation:var(--an) 2.2s ease-out}
+[data-anim=full] .fc-top .fc-ic i,[data-anim=full] .bar-title i{animation:var(--an) 3.4s ease-out .8s infinite}
+@keyframes i-pop{0%{transform:scale(.7)}16%{transform:scale(1.18)}30%,100%{transform:none}}
+@keyframes i-ring{0%,34%,100%{transform:none}5%{transform:rotate(17deg)}12%{transform:rotate(-14deg)}19%{transform:rotate(9deg)}26%{transform:rotate(-5deg)}}
+@keyframes i-beat{0%,34%,100%{transform:none}7%{transform:scale(1.24)}14%{transform:scale(.95)}21%{transform:scale(1.16)}}
+@keyframes i-flicker{0%,34%,100%{transform:none}8%{transform:scale(.92,1.16) rotate(-4deg)}16%{transform:scale(1.08,.94) rotate(4deg)}25%{transform:scale(.97,1.07)}}
+@keyframes i-hop{0%,34%,100%{transform:none}5%{transform:scale(1.14,.84)}14%{transform:translateY(-26%) scale(.94,1.08)}23%{transform:scale(1.1,.9)}}
+@keyframes i-sway{0%,36%,100%{transform:none}9%{transform:rotate(-14deg)}20%{transform:rotate(11deg)}29%{transform:rotate(-4deg)}}
+@keyframes i-spin{0%{transform:none}32%,100%{transform:rotate(360deg)}}
+@keyframes i-dash{0%,34%,100%{transform:none}6%{transform:translateX(-14%) skewX(7deg)}17%{transform:translateX(18%) skewX(-9deg)}26%{transform:translateX(-4%)}}
+@keyframes i-tap{0%,32%,100%{transform:none}8%{transform:scale(.76)}18%{transform:scale(1.14)}}
+@keyframes i-flip{0%,34%,100%{transform:none}11%{transform:scaleX(.2)}22%{transform:scaleX(1.1)}}
+@keyframes i-grow{0%{transform:translateY(20%) scaleY(.6)}16%{transform:translateY(-6%) scaleY(1.1)}32%,100%{transform:none}}

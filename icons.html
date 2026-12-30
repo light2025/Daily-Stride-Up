@@ -1,0 +1,15 @@
+<!doctype html><html lang="en" data-theme="dark" data-icons="mix"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stride Up icons</title>
+<!-- Dev page: every icon in every pack. Not part of the app build. -->
+<link rel="stylesheet" href="vendor/icons/icons.css">
+<style>body{margin:0;padding:20px;background:#1E1F23;color:#F6E4C8;font:14px system-ui}[data-theme=light] body{background:#F6E4C8;color:#1E1F23}
+button{font:inherit;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}table{border-collapse:collapse;margin-top:16px}th{position:sticky;top:0;background:inherit;font-weight:600;text-align:left}td,th{padding:8px 16px 8px 0}.pk td{border-top:1px solid #8883}.pk i{font-size:28px}</style>
+<button id="t">Light or dark</button> <span id="n"></span><table><thead id="h"></thead><tbody class="pk" id="b"></tbody></table>
+<script>
+const P=['sticker-thick','sticker-regular','flat','solid','outline-thick','outline-regular'];
+P.forEach(p=>document.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="vendor/icons/${p}.css">`));
+t.onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark'};
+fetch('vendor/icons/solid.css').then(r=>r.text()).then(c=>{
+  const l=[...c.matchAll(/^\.(ph-[\w-]+)\{/gm)].map(m=>m[1]);n.textContent=l.length+' icons, '+P.length+' packs';
+  h.innerHTML='<tr><th>Name</th>'+P.map(p=>`<th>${p}</th>`).join('')+'</tr>';
+  b.innerHTML=l.map(i=>`<tr><td>${i.slice(3)}</td>${P.map(p=>`<td><i class="ph-duotone ${i} pk-${p}"></i></td>`).join('')}</tr>`).join('')});
+</script></html>

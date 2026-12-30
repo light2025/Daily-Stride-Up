@@ -3,3 +3,6 @@ www/
 android/app/build/
 android/.gradle/
 *.apk
+# source files of the icon packs and reference videos: not ours to publish
+assets/StrideUp_*
+assets/animations/

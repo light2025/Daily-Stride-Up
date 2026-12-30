@@ -12,6 +12,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
+import android.hardware.GeomagneticField;
 import android.net.Uri;
 import android.os.Build;
 import androidx.activity.result.ActivityResult;
@@ -49,6 +50,19 @@ public class EmberStatusPlugin extends Plugin {
         JSObject r = new JSObject();
         r.put("target", target);
         target = null;
+        call.resolve(r);
+    }
+
+    /** Degrees between magnetic and true north at a place, for the Qibla compass. East is positive. */
+    @PluginMethod
+    public void declination(PluginCall call) {
+        Double lat = call.getDouble("lat"), lng = call.getDouble("lng");
+        if (lat == null || lng == null) {
+            call.reject("lat and lng are required");
+            return;
+        }
+        JSObject r = new JSObject();
+        r.put("deg", new GeomagneticField(lat.floatValue(), lng.floatValue(), 0, System.currentTimeMillis()).getDeclination());
         call.resolve(r);
     }
 
@@ -110,6 +124,18 @@ public class EmberStatusPlugin extends Plugin {
             .setSilent(true)
             .setShowWhen(false)
             .setContentIntent(open(ctx, call.getString("target", "today"), 1));
+        int color;
+        try {
+            color = Color.parseColor(call.getString("color", "#F5B70A"));
+        } catch (IllegalArgumentException e) {
+            color = Color.parseColor("#F5B70A");
+        }
+        b.setColor(color);
+        int pct = call.getInt("pct", -1);
+        if (pct >= 0) {
+            pct = Math.min(100, pct);
+            b.setProgress(100, pct, false).setLargeIcon(ring(pct, color));
+        }
         if (badge != null && !badge.isEmpty()) {
             b.setSmallIcon(IconCompat.createWithBitmap(badgeIcon(badge)));
             b.addAction(0, "Dhikr", open(ctx, "dhikr", 2));
@@ -144,6 +170,25 @@ public class EmberStatusPlugin extends Plugin {
             drawFit(cv, s.substring(0, slash), size * 0.25f, size, size * 0.5f);
             drawFit(cv, s.substring(slash + 1), size * 0.75f, size, size * 0.5f);
         }
+        return bm;
+    }
+
+    /** Today's progress as a ring with the percent inside, shown beside the pinned notification's text. */
+    static Bitmap ring(int pct, int color) {
+        int size = 128;
+        float w = 18, pad = w / 2 + 3;
+        Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(bm);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(Color.rgb(23, 24, 27));
+        cv.drawCircle(size / 2f, size / 2f, size / 2f, p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(w);
+        p.setColor(Color.rgb(58, 60, 66));
+        cv.drawArc(pad, pad, size - pad, size - pad, 0, 360, false, p);
+        p.setColor(color);
+        cv.drawArc(pad, pad, size - pad, size - pad, -90, pct * 3.6f, false, p);
+        drawFit(cv, String.valueOf(pct), size / 2f, size, 46);
         return bm;
     }
 
